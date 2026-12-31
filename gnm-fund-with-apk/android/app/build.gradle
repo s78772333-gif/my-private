@@ -1,0 +1,9 @@
+plugins { id "com.android.application" }
+android {
+    namespace "com.gnm.fund"
+    compileSdk 34
+    defaultConfig { applicationId "com.gnm.fund"; minSdk 26; targetSdk 34; versionCode 1; versionName "1.0" }
+    // a fixed signing key, so a newer APK installs over the old one and keeps the saved passwords
+    signingConfigs { debug { storeFile file("app.p12"); storeType "pkcs12"; storePassword "gnmfund"; keyAlias "gnm"; keyPassword "gnmfund" } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

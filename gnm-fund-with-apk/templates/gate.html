@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GNM Fund</title><link rel="icon" href="/static/icon-192.png"><link rel="apple-touch-icon" href="/static/icon-180.png"><link rel="manifest" href="/static/app.webmanifest"><style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070d18;color:#e8f1ff;font:18px system-ui,sans-serif}
+main{box-sizing:border-box;width:min(94vw,420px);margin:16px 0;padding:24px;border:1px solid #27e5ff;border-radius:14px;box-shadow:0 0 30px #27e5ff55;text-align:center}
+input,select,button,a.b{box-sizing:border-box;display:block;width:100%;padding:14px;margin-top:10px;border-radius:8px;font:inherit}
+input,select{background:#0b1424;color:inherit;border:1px solid #2a3a55}
+button{background:#27e5ff;color:#04121c;border:0;font-weight:700}
+a{color:#27e5ff}a.b{border:1px solid #27e5ff;text-decoration:none;text-align:left}
+fieldset{border:1px solid #2a3a55;border-radius:10px;margin:14px 0 0;text-align:left}
+label input{display:inline;width:auto;margin-right:8px}.e{color:#ff5c85}.n{color:#3ee78f}
+</style></head><body><main>
+<h2>{% if view in ('setup','contents') %}{{ 'Set up GNM Fund' if view=='setup' else 'Contents' }}{% else %}{{ 'GNM Fund' if key=='login' else names[key] }}{% endif %}</h2>
+{% if error %}<p class="e">{{ error }}</p>{% endif %}{% if note %}<p class="n">{{ note }}</p>{% endif %}
+{% if view=='setup' %}<form method="post"><fieldset><legend>One password for everything</legend><input type="password" name="password" placeholder="Password" required minlength="4" autocomplete="new-password"><input type="password" name="password2" placeholder="Type it again" required></fieldset>
+<button>Save</button></form>
+{% elif view=='contents' %}{% for k,n in sections.items() %}<a class="b" href="/open/{{k}}">{{ loop.index }}. {{ n }}</a>{% endfor %}
+<form method="post" action="/logout"><button>Log out</button></form>
+{% elif view=='unlock' %}<form method="post" action="{{ '/login' if key=='login' else '/open/'+key }}"><input type="password" name="password" placeholder="Password" required autofocus><button>{{ 'Log in' if key=='login' else 'Open' }}</button></form>
+<p><a href="/forgot/{{key}}">Forgot password?</a></p>{% if key!='login' %}<p><a href="/">Back to contents</a></p>{% endif %}
+{% elif view=='forgot' %}<form method="post" action="/forgot/{{key}}"><p>{{ question }}</p><input type="password" name="answer" placeholder="Your answer" required autofocus><button>Check</button></form><p><a href="/">Back</a></p>
+{% else %}<form method="post" action="/forgot/{{key}}"><input type="hidden" name="ticket" value="{{ticket}}"><input type="password" name="new" placeholder="New password" required minlength="4"><input type="password" name="again" placeholder="Type it again" required><button>Save new password</button></form>{% endif %}
+</main></body></html>

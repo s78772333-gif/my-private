@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GNM Fund</title><link rel="icon" href="/static/icon-192.png"><link rel="apple-touch-icon" href="/static/icon-180.png"><link rel="manifest" href="/static/app.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2027010126">
+<script src="{{ url_for('static', filename='chart.umd.js') }}"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo"><i></i><i></i><i></i></span>
+    <div><h1>GNM Fund</h1><p>Mutual fund portfolio statement &middot; build 1288</p></div></div>
+  <nav class="tabs" id="tabs1" role="tablist">
+    <button class="tab-btn active" data-tab="holdings" role="tab">Holdings</button>
+    <button class="tab-btn" data-tab="summary" role="tab">Summary</button>
+    <button class="tab-btn" data-tab="analysis" role="tab">Analysis</button>
+  </nav>
+  <nav class="tabs" id="tabs3" role="tablist" hidden>
+    <button class="ntab-btn active" data-view="pageNew" role="tab">NCD</button>
+    <button class="ntab-btn" data-view="newBlank" role="tab">FY Interest &amp; Tax</button>
+    <button class="ntab-btn" data-view="others" role="tab">Pensions &amp; Schemes</button>
+    <button type="button" id="fyPreview">Preview</button>
+  </nav>
+  <nav class="tabs" id="tabs2" role="tablist" hidden>
+    <button class="ttab-btn active" data-tab="ledger" role="tab">Ledger</button>
+    <button class="ttab-btn" data-tab="annual" role="tab">Annual Expenses</button>
+    <button class="ttab-btn" data-tab="monthly" role="tab">Monthly Expenses</button>
+    <button class="ttab-btn" data-tab="investments" role="tab">Investments</button>
+    <button class="ttab-btn" data-tab="analysis" role="tab">Analysis</button>
+  </nav>
+  <button type="button" class="lockpill" id="lockState" title="Click to lock or unlock"><b></b><em>Vault locked</em></button>
+  <button type="button" class="lockpill" id="secLockState" hidden title="Click to lock or unlock"><b></b><em>Passwords locked</em></button>
+</header>
+<main>
+<div id="page1">
+  <div class="regbar"><h2 class="reg left">KFintech</h2><p class="asof" id="asOn"></p><h2 class="reg right">CAMS</h2></div>
+  <section id="tab-summary" class="tab" hidden>
+    <div id="sumPdfs"></div>
+    <div class="card" style="margin-top:12px"><h2>Add a withdrawal</h2>
+      <form id="wdForm" autocomplete="off" style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px">
+        <label>Withdrawn on<br><input name="date" type="date" required></label>
+        <label>Scheme name<br><input name="scheme" list="wdSchemes" required></label><datalist id="wdSchemes"></datalist>
+        <label>Amount (₹)<br><input name="amount" type="number" min="0.01" step="0.01" required></label>
+        <button type="submit" class="btn primary">Add withdrawal</button>
+      </form>
+      <div class="delrow"><h2>Withdrawals</h2><button type="button" class="delall" data-delall="withdrawals">Delete all</button></div>
+      <div class="scroll"><table class="atable"><thead><tr><th>Date</th><th>Scheme Name</th><th class="n">Amount</th><th></th></tr></thead><tbody id="wdRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="tab-holdings" class="tab">
+    <div class="card">
+      <div class="delrow"><h2>Your funds</h2><button type="button" class="delall" data-delall="funds">Delete all</button></div>
+      <div class="toolbar">
+        <label class="search"><input id="search" type="search" placeholder="Search fund or folio   ( / )" aria-label="Search funds"></label>
+        <div class="chips" id="chips">
+          <button class="chip active" data-chip="all">All</button>
+          <button class="chip" data-chip="profit">Profit</button>
+          <button class="chip" data-chip="loss">Loss</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="printBtn" class="btn ghost">Print</button>
+          <button type="button" id="addToggle" class="btn ghost">Add fund</button>
+          <button type="button" id="plusBtn" class="btn primary" title="Upload PDF"><span>+</span> Upload PDF</button>
+        </div>
+      </div>
+      <div class="drawer" id="addPanel"><div class="drawer-in">
+        <form id="addForm" autocomplete="off">
+          <input type="text" name="scheme" placeholder="Scheme name" required aria-label="Scheme name">
+          <input type="date" name="date" required aria-label="Date">
+          <input type="text" name="folio" placeholder="Folio No." required aria-label="Folio No.">
+          <input type="number" step="0.01" name="cost" placeholder="Cost" required aria-label="Cost">
+          <input type="number" step="0.01" min="0" id="addMv" name="market_value" placeholder="Market value (optional)" aria-label="Market value">
+          <input type="text" id="addPl" placeholder="Profit / Loss (auto)" readonly tabindex="-1" aria-label="Profit / Loss">
+          <input type="number" step="0.0001" name="nav" placeholder="NAV (optional)" aria-label="NAV">
+          <input type="number" step="0.001" name="units" placeholder="Units (optional)" aria-label="Units">
+          <button type="submit" class="btn primary">Save fund</button>
+        </form>
+      </div></div>
+      <div class="scroll">
+        <table id="tbl">
+          <thead><tr>
+            <th class="n sn">S.No</th><th data-key="scheme">Scheme name</th><th data-key="date">Date</th><th data-key="folio">Folio No.</th>
+            <th class="n" data-key="cost">Cost</th><th class="n" data-key="market_value">Market value</th>
+            <th class="n" data-key="profit_loss">Profit / Loss</th><th class="n" data-key="nav">NAV</th>
+            <th class="n" data-key="units">Units</th><th></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+          <tfoot id="foot"></tfoot>
+        </table>
+      </div>
+      <div id="cards"></div>
+      <div class="recnav" id="recNav" role="group" aria-label="Page navigator">
+        <button type="button" id="pgFirst" aria-label="First page">&laquo;</button>
+        <button type="button" id="recPrev" aria-label="Previous page">&#9666;</button>
+        <span id="recLabel">Page 1 of 1</span>
+        <button type="button" id="recNext" aria-label="Next page">&#9656;</button>
+        <button type="button" id="pgLast" aria-label="Last page">&raquo;</button>
+      </div>
+      <p class="pginfo" id="pgInfo"></p>
+      <p class="hint">Sorted A to Z by default. Click a column heading to sort by it, click again to reverse, and a third time to go back to A to Z.</p>
+    </div>
+
+    <div class="card" id="vault" hidden>
+      <div class="delrow"><h2>Stored PDFs (encrypted)</h2><button type="button" class="delall" data-delall="docs">Delete all</button></div>
+      <div class="delsub"><span><button type="button" id="forgetPw" class="btn ghost" title="Remove the saved PDF passwords">Forget passwords</button> <button type="button" id="lockBtn" class="btn ghost">Lock vault</button></span></div>
+      <ul id="docs" class="docs"></ul>
+    </div>
+  </section>
+
+  <section id="tab-analysis" class="tab" hidden><div id="anaWrap"></div></section>
+</div><!-- /page1 -->
+
+<div id="page2" hidden>
+  <div class="chips holders" id="holderBar" role="group" aria-label="Account holder" hidden></div>
+  <div class="regbar"><h2 class="reg left">Expenditure Ledger</h2><p class="asof" id="tAsOn"></p><h2 class="reg right">Cash Book</h2></div>
+  <section class="kpis">
+    <div class="kpi gain"><span>Total earned</span><b id="t-credit">₹0.00</b></div>
+    <div class="kpi loss"><span>Total expended</span><b id="t-debit">₹0.00</b></div>
+    <div class="kpi loss"><span>Total house expense</span><b id="t-house">₹0.00</b></div>
+    <div class="kpi" id="tkb"><span>Closing balance</span><b id="t-bal">₹0.00</b></div>
+    <div class="kpi"><span>Entries</span><b id="t-n">0</b></div>
+  </section>
+  <section id="t-tab-ledger" class="ttab">
+  <div class="card">
+    <div class="delrow"><h2>Entries</h2><button type="button" class="delall" data-delall="txns">Delete all</button></div>
+    <div class="toolbar">
+      <label class="search"><input id="tSearch" type="search" placeholder="Search name or details" aria-label="Search transactions"></label>
+      <div class="chips" id="tChips">
+        <button class="chip active" data-chip="all">All</button>
+        <button class="chip" data-chip="credit">Earned</button>
+        <button class="chip" data-chip="debit">Expended</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="tImport" class="btn ghost" title="Import a bank statement PDF">Import statement</button>
+        <button type="button" id="tPrint" class="btn ghost">Print</button>
+        <button type="button" id="tAddToggle" class="btn primary"><span>+</span> Add entry</button>
+      </div>
+    </div>
+    <div class="drawer" id="tAddPanel"><div class="drawer-in">
+      <form id="tAddForm" autocomplete="off">
+        <input type="date" name="date" required aria-label="Date">
+        <input type="text" name="name" placeholder="Name and details" required aria-label="Name and details">
+        <input type="number" step="0.01" min="0" name="credit" placeholder="Earned" aria-label="Earned">
+        <input type="number" step="0.01" min="0" name="debit" placeholder="Expended" aria-label="Expended">
+        <button type="submit" class="btn primary">Save entry</button>
+      </form>
+    </div></div>
+    <div class="scroll">
+      <table id="ttbl">
+        <thead><tr>
+          <th class="n sn">Sl. No.</th><th>Date</th><th>Name and details of person or merchant</th>
+          <th class="n">Earned</th><th class="n">Expended</th><th class="n">Balance</th><th></th>
+        </tr></thead>
+        <tbody id="tRows"></tbody>
+        <tfoot id="tFoot"></tfoot>
+      </table>
+    </div>
+    <div class="recnav" role="group" aria-label="Page navigator">
+      <button type="button" id="tFirst" aria-label="First page">&laquo;</button>
+      <button type="button" id="tPrev" aria-label="Previous page">&#9666;</button>
+      <span id="tLabel">Page 1 of 1</span>
+      <button type="button" id="tNext" aria-label="Next page">&#9656;</button>
+      <button type="button" id="tLast" aria-label="Last page">&raquo;</button>
+    </div>
+    <p class="pginfo" id="tInfo"></p>
+    <p class="hint">Entries are listed oldest first. Balance = previous balance + earned − expended.</p>
+  </div>
+  </section><!-- /t-tab-ledger -->
+
+  <section id="t-tab-annual" class="ttab" hidden>
+    <div class="card"><h2>Annual expenses</h2>
+      <table class="atable"><thead><tr><th>Year</th><th>Entries</th><th class="n">Expended</th></tr></thead><tbody id="tYears"></tbody></table>
+    </div>
+  </section><!-- /t-tab-annual -->
+
+  <section id="t-tab-monthly" class="ttab" hidden>
+    <div class="card"><h2>Monthly expenses</h2><div id="tMonths"></div>
+      <p class="hint">Sorted automatically from the ledger, newest first. Tap a month to see its expenses.</p></div>
+  </section><!-- /t-tab-monthly -->
+
+  <section id="t-tab-investments" class="ttab" hidden>
+    <div id="sipTracker" class="card"></div>
+</section>
+
+  <section id="t-tab-analysis" class="ttab" hidden>
+    <div class="grid2">
+      <div class="card"><h2>Cash-flow summary</h2>
+        <div class="scroll"><table class="atable"><thead><tr><th>Metric</th><th>Detail</th><th class="n">Amount</th></tr></thead><tbody id="tAnalysis"></tbody></table></div>
+      </div>
+      <div class="card"><h2>Money in vs money out</h2><div class="cv"><canvas id="tPie"></canvas></div></div>
+    </div>
+    <div class="card"><h2>Balance trend</h2><div class="cv"><canvas id="tLine"></canvas></div></div>
+    <div class="grid2e">
+      <div class="card"><h2>Monthly earned vs expended</h2><div class="cv"><canvas id="tMonth"></canvas></div></div>
+      <div class="card"><h2>Where the money went</h2><div class="cv"><canvas id="tCat"></canvas></div>
+        <p class="hint">Grouped automatically from the entry names. Anything unrecognised is shown as Other.</p></div>
+    </div>
+    <div class="grid2e">
+      <div class="card"><h2>Top 5 expenses</h2><table class="atable"><tbody id="tTopDebit"></tbody></table></div>
+      <div class="card"><h2>Top 5 earned</h2><table class="atable"><tbody id="tTopCredit"></tbody></table></div>
+    </div>
+  </section><!-- /t-tab-analysis -->
+</div><!-- /page2 -->
+
+<div id="page3" hidden></div>
+<div id="page4" hidden></div>
+<div id="pageNew" hidden></div>
+<div id="newBlank" hidden></div>
+<div id="others" hidden></div>
+</main>
+<div class="pagenav" role="group" aria-label="Switch page">
+  <button type="button" id="pgPrev" class="pgbtn" hidden></button>
+  <button type="button" id="pgNext" class="pgbtn">Page 2 &rsaquo;</button>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<input type="file" id="pdfInput" accept="application/pdf" hidden>
+<input type="file" id="bankInput" accept="application/pdf,.xlsx" hidden>
+<dialog id="dlg">
+  <form id="dlgForm">
+    <p id="dlgLabel"></p>
+    <input type="password" id="dlgInput" autocomplete="off" required>
+    <button type="button" id="dlgForgot" class="btn ghost" hidden>Forgot password?</button>
+    <div class="row"><button type="button" id="dlgCancel" class="btn ghost">Cancel</button><button type="submit" class="btn primary">OK</button></div>
+  </form>
+</dialog>
+<script src="{{ url_for('static', filename='script.js') }}?v=2026122801"></script>
+<script src="{{ url_for('static', filename='ncd.js') }}?v=42"></script>
+<script src="{{ url_for('static', filename='fytax.js') }}?v=62"></script>
+<script src="{{ url_for('static', filename='others.js') }}?v=9"></script>
+<script src="{{ url_for('static', filename='sip.js') }}?v=2027010125"></script>
+<script src="{{ url_for('static', filename='tour.js') }}?v=2026123106"></script>
+<script src="{{ url_for('static', filename='sort.js') }}?v=2026122807"></script>
+</body>
+</html>
