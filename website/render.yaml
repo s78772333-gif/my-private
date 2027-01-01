@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: gnm-fund
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    # one worker only: logins are kept in memory
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: MF_DATA_DIR
+        value: /var/data
+      - key: MF_PASSWORD
+        sync: false
+      - key: MF_ANSWER
+        sync: false
+    disk:
+      name: gnm-data
+      mountPath: /var/data
+      sizeGB: 1

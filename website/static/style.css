@@ -1,0 +1,1289 @@
+:root{--panel:rgba(10,18,32,.78);--line:rgba(130,170,230,.16);--text:#e6efff;--mute:#9aaccd;--cy:#27e5ff;--gain:#3dffa2;--loss:#ff5c85;--r:14px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif;min-height:100vh;
+ background:#070b14}
+h1,h2,th,.kpi b,.btn,.tab-btn,.ntab-btn,.chip{font-family:Sora,system-ui,sans-serif}
+h2{font-size:1rem;margin:0 0 14px}
+.gain{color:var(--gain)}.loss{color:var(--loss)}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px max(20px,calc((100% - 1180px)/2));background:rgba(6,11,20,.74);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{margin:0;font-size:1.15rem;color:var(--cy)}
+.brand p{margin:0;color:var(--mute);font-size:.76rem}
+.logo{display:flex;align-items:flex-end;gap:3px;width:36px;height:36px;padding:8px;border-radius:10px;background:#0d1a2e;border:1px solid var(--cy);box-shadow:0 0 14px #27e5ff55}
+.logo i{flex:1;background:var(--cy);border-radius:1px}.logo i:nth-child(1){height:40%}.logo i:nth-child(2){height:70%;background:var(--gain)}.logo i:nth-child(3){height:100%}
+.tabs{display:flex;gap:4px;margin-left:auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.tab-btn,.ntab-btn{background:none;border:0;color:var(--mute);padding:7px 20px;border-radius:999px;font-weight:600;font-size:.86rem;cursor:pointer;transition:.2s}
+.tab-btn:hover,.ntab-btn:hover{color:var(--text)}.tab-btn.active,.ntab-btn.active{background:var(--cy);color:#03121a;box-shadow:0 0 16px #27e5ff88}
+.lockpill{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--mute);padding:6px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.lockpill b{width:8px;height:8px;border-radius:50%;background:var(--loss);box-shadow:0 0 8px var(--loss)}
+.lockpill.open b{background:var(--gain);box-shadow:0 0 8px var(--gain)}
+main{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:22px}
+.kpi{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 16px 22px;backdrop-filter:blur(6px);transition:transform .2s,box-shadow .2s;animation:rise .5s both}
+.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--cy);box-shadow:0 0 14px var(--cy)}
+.kpi.gain::before{background:var(--gain);box-shadow:0 0 14px var(--gain)}.kpi.loss::before{background:var(--loss);box-shadow:0 0 14px var(--loss)}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 10px 30px #27e5ff22}
+.kpi span{color:var(--mute);font-size:.8rem}.kpi b{display:block;font-size:1.45rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi.gain b{color:var(--gain)}.kpi.loss b{color:var(--loss)}
+.pill{position:absolute;right:14px;top:14px;font-style:normal;font-size:.76rem;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:20px;backdrop-filter:blur(6px);animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.actions{margin-left:auto;display:flex;gap:10px}
+input,textarea.secedit{background:rgba(5,10,20,.7);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px;font:inherit;color-scheme:dark;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea.secedit:focus,button:focus-visible{outline:none;border-color:var(--cy);box-shadow:0 0 0 2px #27e5ff55,0 0 14px #27e5ff66}
+.search input{width:280px;max-width:100%;padding-left:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239aaccd' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center}
+.chips{display:flex;gap:6px}
+.chip{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--mute);padding:7px 16px;border-radius:999px;font-size:.82rem;cursor:pointer;transition:.2s}
+.chip:hover{color:var(--text);border-color:var(--cy)}.chip.active{background:rgba(39,229,255,.16);color:var(--cy);border-color:var(--cy)}
+.btn{border:1px solid transparent;border-radius:9px;padding:9px 16px;font-weight:600;font-size:.86rem;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--cy);color:#03121a}.btn.primary:hover{box-shadow:0 0 20px #27e5ffaa}
+.btn.ghost{background:transparent;color:var(--cy);border-color:var(--cy)}.btn.ghost:hover{background:rgba(39,229,255,.12)}
+.btn span{font-size:1.15rem;line-height:1;margin-right:2px;vertical-align:-1px}
+/* add drawer */
+.drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}.drawer.open{grid-template-rows:1fr}
+.drawer-in{overflow:hidden}
+#addForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:2px 2px 16px}
+/* tables */
+.scroll{overflow:auto;max-height:68vh;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{position:sticky;top:0;z-index:2;background:#0a1424;color:var(--cy);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;user-select:none}
+th[data-key]{cursor:pointer;transition:color .2s}th[data-key]:hover{color:#fff}
+th.asc::after{content:" ▲";font-size:.65rem}th.desc::after{content:" ▼";font-size:.65rem}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.sn{width:50px;color:var(--mute)}thead th.sn{color:var(--cy)}
+#rows td:nth-child(2),.atable td:nth-child(2){white-space:normal;min-width:200px;max-width:280px;line-height:1.35}
+tbody tr{transition:background .15s}tbody tr:hover{background:rgba(39,229,255,.09)}
+tbody tr.new{animation:flash 1.5s}@keyframes flash{from{background:rgba(39,229,255,.35)}}
+tfoot td{position:sticky;bottom:0;background:#0a1424;color:var(--mute);font-weight:600;border-bottom:0}
+.plv{font-weight:600}.plv small{display:block;font-weight:400;font-size:.72rem;opacity:.8}
+.empty{text-align:center;color:var(--mute);padding:34px 12px}
+.del{background:none;color:var(--mute);border:1px solid var(--line);border-radius:7px;padding:4px 10px;font-size:.78rem;cursor:pointer;transition:.2s}
+.del:hover{color:var(--loss);border-color:var(--loss);box-shadow:0 0 12px #ff5c8566}
+.hint{margin:10px 2px 0;color:var(--mute);font-size:.78rem}
+/* analysis */
+.grid2{display:grid;grid-template-columns:3fr 2fr;gap:20px}.grid2 .card,.cv{min-width:0}
+.cv{position:relative;height:300px}.cv.tall{height:430px}
+/* docs */
+.docs{list-style:none;margin:10px 0 0;padding:0}
+.docs li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.docs small{color:var(--mute);margin-left:6px}.docs .btn{padding:5px 12px;margin-left:6px}
+/* toast + dialog */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:50;padding:11px 20px;border-radius:10px;background:#0d1a2e;border:1px solid var(--cy);box-shadow:0 0 22px #27e5ff55;transition:.3s;max-width:90vw}
+.toast.err{border-color:var(--loss);box-shadow:0 0 22px #ff5c8555}.toast.show{opacity:1;transform:translate(-50%,0)}
+dialog{background:#0b1424;color:var(--text);border:1px solid var(--cy);border-radius:12px;box-shadow:0 0 30px #27e5ff55;padding:20px;width:min(90vw,380px)}
+dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}dialog p{margin:0 0 12px}dialog input{width:100%}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}.topbar{flex-wrap:wrap}.tabs{margin-left:0}.actions{margin-left:0}.search,.search input{width:100%}.lockpill{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+th,td{padding:10px 8px}
+#rows td:nth-child(2),.atable td:nth-child(2){min-width:170px;max-width:235px}
+.regbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:0 2px 18px}
+.reg{margin:0;font-size:clamp(1.3rem,3.2vw,1.9rem);font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.reg.left{color:var(--cy)}
+.reg.right{color:var(--gain);text-shadow:0 0 18px #3dffa288}
+.reg.right{justify-self:end}.asof{margin:0;text-align:center;font:700 clamp(.95rem,2.2vw,1.25rem) Sora,system-ui,sans-serif;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.35);white-space:nowrap}
+#rows td:nth-child(2),.atable td:nth-child(2){min-width:160px;max-width:210px}
+th,td{padding:10px 7px}
+
+/* no selection highlight */
+::selection{background:transparent;color:inherit}
+::-moz-selection{background:transparent;color:inherit}
+
+/* record navigator */
+.recnav{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 0;color:var(--text);font-size:.9rem;user-select:none}
+.recnav button{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);width:34px;height:30px;border-radius:7px;font-size:.95rem;cursor:pointer;transition:.2s}
+.recnav button:hover:not(:disabled){border-color:var(--text);background:rgba(255,255,255,.12)}
+.recnav button:disabled{opacity:.35;cursor:default}
+.recnav span{min-width:120px;text-align:center;font-variant-numeric:tabular-nums}
+tbody tr{scroll-margin-top:42px;scroll-margin-bottom:42px}
+
+/* animated background */
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none}
+body::before{inset:-6%;background:url("bg.jpg") center/cover no-repeat;will-change:transform;animation:bgdrift 40s ease-in-out infinite alternate}
+body::after{inset:0;background:linear-gradient(rgba(5,10,18,.5),rgba(5,10,18,.72))}
+@keyframes bgdrift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.07) translate(-2.2%,1.4%)}100%{transform:scale(1.12) translate(2%,-1.8%)}}
+
+/* logo bars go up and down */
+.logo i{transform-origin:bottom;animation:barbounce 1.6s ease-in-out infinite}
+.logo i:nth-child(1){--lo:.25;--hi:.8;animation-duration:1.3s}
+.logo i:nth-child(2){--lo:.4;--hi:1;animation-duration:1.7s;animation-delay:-.5s}
+.logo i:nth-child(3){--lo:.3;--hi:1;animation-duration:1.5s;animation-delay:-.9s}
+@keyframes barbounce{0%,100%{transform:scaleY(var(--lo))}50%{transform:scaleY(var(--hi))}}
+
+/* animated wallpaper: drifting aurora + moving grid (replaces the photo) */
+body::before{inset:-25%;background:
+ radial-gradient(circle at 20% 30%,rgba(39,229,255,.30),transparent 38%),
+ radial-gradient(circle at 80% 22%,rgba(61,255,162,.20),transparent 38%),
+ radial-gradient(circle at 62% 82%,rgba(130,100,255,.26),transparent 42%),
+ radial-gradient(circle at 12% 85%,rgba(255,92,133,.14),transparent 36%);
+ animation:aurora 26s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(5%,-4%) rotate(8deg) scale(1.12)}100%{transform:translate(-5%,4%) rotate(-8deg) scale(1.05)}}
+body::after{background:
+ linear-gradient(rgba(130,170,230,.07) 1px,transparent 1px) 0 0/56px 56px,
+ linear-gradient(90deg,rgba(130,170,230,.07) 1px,transparent 1px) 0 0/56px 56px;
+ -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+ animation:gridmove 14s linear infinite}
+@keyframes gridmove{to{background-position:0 56px,56px 0}}
+.recnav span{min-width:110px}
+.pginfo{margin:6px 0 0;text-align:center;color:var(--mute);font-size:.78rem}
+
+/* bigger table box: show the whole page of 20 rows without inner scrolling */
+.scroll{max-height:none}
+
+/* no text selection or dragging on the page (inputs still work) */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+img,a,canvas{-webkit-user-drag:none;user-drag:none}
+
+/* glowing coloured amounts in the portfolio summary */
+.amt-yellow{color:#ffd43b;text-shadow:0 0 8px rgba(255,212,59,.75),0 0 18px rgba(255,212,59,.45)}
+.amt-purple{color:#c084fc;text-shadow:0 0 8px rgba(192,132,252,.8),0 0 18px rgba(192,132,252,.5)}
+
+/* page-2 form */
+#tAddForm{display:grid;grid-template-columns:150px minmax(220px,2fr) 1fr 1fr auto;gap:10px;padding:2px 2px 16px}
+@media(max-width:820px){#tAddForm{grid-template-columns:1fr 1fr}#tAddForm input[name=name]{grid-column:1/-1}}
+#ttbl td:nth-child(3){white-space:normal;min-width:220px;max-width:380px;line-height:1.35}
+main{padding-bottom:90px}
+
+/* page 2 analysis */
+.ttab-btn{background:none;border:0;color:var(--mute);padding:7px 20px;border-radius:999px;font:600 .86rem Sora,system-ui,sans-serif;cursor:pointer;transition:.2s}
+.ttab-btn:hover{color:var(--text)}.ttab-btn.active{background:var(--cy);color:#03121a;box-shadow:0 0 16px #27e5ff88}
+.grid2e{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid2e .card{min-width:0}
+.atable .sub{display:block;color:var(--mute);font-size:.72rem;margin-top:1px}
+#tTopDebit td:nth-child(2),#tTopCredit td:nth-child(2){min-width:0;max-width:none}
+@media(max-width:820px){.grid2e{grid-template-columns:1fr}}
+
+/* page navigation (bottom-right) and pages 3 / 4: saved passwords */
+.pagenav{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:1000;display:flex;gap:10px;transform:translateZ(0);-webkit-transform:translateZ(0)}
+.pgbtn{border:1px solid var(--cy);background:rgba(8,16,30,.9);color:var(--cy);font:600 .9rem Sora,system-ui,sans-serif;padding:11px 20px;border-radius:999px;cursor:pointer;box-shadow:0 0 18px #27e5ff55;transition:.2s}
+.pgbtn:hover{background:var(--cy);color:#03121a;box-shadow:0 0 24px #27e5ffaa}
+.topbar.no-tabs .lockpill{margin-left:auto}
+.secform{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:12px}.secform input{width:100%;min-width:0}
+.pw{font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.secedit{width:100%;min-width:0}tr.editing .rowact .btn{margin-bottom:2px}
+.rowact{white-space:nowrap;text-align:right}.rowact .btn{padding:4px 10px;font-size:.78rem;margin-right:4px}
+.rowact .btn:last-child{margin-right:0}
+@media(max-width:820px){.secform{grid-template-columns:1fr}}
+@media(max-width:820px){
+  #page3 .sn,#page4 .sn{display:none}
+  #page3 td,#page4 td,#page3 th,#page4 th{padding:10px 8px}
+  #page3 td:nth-child(2),#page4 td:nth-child(2){white-space:normal;word-break:break-word}
+  #page3 .rowact,#page4 .rowact{white-space:normal;min-width:118px}
+  #page3 .rowact .btn,#page4 .rowact .btn,#page3 .rowact .del,#page4 .rowact .del{margin:2px 2px 2px 0}
+}
+@media(max-width:820px){
+  #page3 .pw,#page4 .pw{letter-spacing:0;padding-left:4px;padding-right:4px}
+  #page3 .rowact,#page4 .rowact{min-width:0;padding-left:2px;padding-right:2px;text-align:center}
+  #page3 .rowact .btn,#page4 .rowact .btn,#page3 .rowact .del,#page4 .rowact .del{display:block;margin:3px auto;width:64px;padding:4px 0;text-align:center}
+}
+#page3,#page4{padding-bottom:84px}
+
+/* page buttons: a bar fixed to the bottom of the screen */
+.pagenav{left:0!important;right:0!important;bottom:0!important;gap:10px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(6,11,20,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+#pgNext{margin-left:auto}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+#page3,#page4{padding-bottom:0}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+
+/* no visible strip: only the buttons are fixed at the bottom */
+.pagenav{background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none;pointer-events:none;padding:0 max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.pagenav .pgbtn{pointer-events:auto}
+
+/* PAGE BUTTONS: part of the page, at the very bottom of the content (scrolls with the page).
+   On a short page the body is at least one screen tall, so they sit at the bottom of the window. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:0!important}
+main{flex:1 0 auto;width:100%}
+.pagenav{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;-webkit-transform:none!important;flex:0 0 auto;width:100%;margin:0;padding:10px 22px calc(18px + env(safe-area-inset-bottom))!important;pointer-events:none}
+.pagenav .pgbtn{pointer-events:auto}
+.toast{bottom:24px}
+
+/* ===== phone layout (<=600px): no sideways scrolling; wide tables become stacked cards ===== */
+@media(max-width:600px){
+  html,body{overflow-x:hidden}
+  main{min-width:0}
+  main>div,.card,.kpis{min-width:0;max-width:100%}
+
+  /* title row: left title + right title on one line, date/count underneath */
+  .regbar{grid-template-columns:1fr 1fr;gap:4px 12px}
+  .regbar>*{min-width:0}
+  .reg{font-size:1.15rem;white-space:normal;line-height:1.2}
+  .reg.right{text-align:right}
+  .asof{grid-column:1/-1;grid-row:2;white-space:normal;font-size:.9rem}
+
+  /* toolbar buttons wrap instead of squeezing */
+  .actions{flex-wrap:wrap;width:100%}
+  .btn{white-space:nowrap;padding:9px 13px}
+
+  /* summary tables: let the Fund / Detail column wrap so the Amount column stays on screen */
+  .atable td{white-space:normal;padding:9px 6px}
+  .atable td.n{white-space:nowrap}
+  .atable td:nth-child(2){min-width:0;max-width:none}
+  #tTopDebit td:nth-child(1),#tTopCredit td:nth-child(1){min-width:0}
+
+  /* Holdings + Ledger tables -> one card per row */
+  #tbl,#ttbl{display:block;width:100%}
+  #tbl thead,#ttbl thead{display:none}
+  #tbl tbody,#tbl tfoot,#ttbl tbody,#ttbl tfoot{display:block}
+  #tbl tr,#ttbl tr{display:block;margin:0 0 10px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+  #tbl td,#ttbl td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;border:0;
+    white-space:normal;text-align:right;min-width:0!important;max-width:none!important;word-break:break-word}
+  #tbl td[data-label]::before,#ttbl td[data-label]::before{content:attr(data-label);flex:none;text-align:left;
+    color:var(--mute);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+  #tbl td.sn,#ttbl td.sn{display:none}
+  #tbl td:empty,#ttbl td:empty{display:none}
+  #rows td:nth-child(4),#tRows td:nth-child(3){display:block;text-align:left;font-weight:600;font-size:1rem;padding-bottom:6px}
+  #rows td:nth-child(4)::before,#tRows td:nth-child(3)::before{display:none}
+  #tbl td:last-child:not(:empty),#ttbl td:last-child:not(:empty){justify-content:flex-end;padding-top:8px}
+  #tbl tfoot tr,#ttbl tfoot tr{background:transparent;border-style:dashed}
+  #tbl #rows tr{display:flex;flex-direction:column}
+  #rows td:nth-child(4){order:-1}
+  #tbl td.empty,#ttbl td.empty{display:block;text-align:center}
+  .scroll{border:0;border-radius:0;overflow:visible}
+  #tbl td[data-label]::before,#ttbl td[data-label]::before{margin-right:auto}
+  .plv small{margin-left:8px}
+}
+
+.toast.err.show{pointer-events:auto;max-height:50vh;overflow:auto;word-break:break-word}
+
+/* ===== page 1 analysis tab layout fixes ===== */
+/* the grid gap already spaces the cards, so drop the card's own bottom margin inside grids (it was doubling the gap) */
+#tab-analysis .grid2{margin-bottom:20px}
+#tab-analysis .grid2 .card{margin-bottom:0;display:flex;flex-direction:column}
+/* summary card sets the row height; centre the doughnut in its card instead of leaving a gap underneath */
+#tab-analysis .grid2 .card .cv{margin-block:auto;width:100%}
+#tab-analysis .grid2 .card h2{flex:none}
+#tab-analysis .grid2 .card .scroll{flex:none}
+#tab-analysis .card:last-child{margin-bottom:0}
+#tab-analysis .atable td.n{padding-left:14px}
+/* tablet: KPI cards 2 x 2 instead of 3 + 1 orphan */
+@media(min-width:601px) and (max-width:900px){#page1 .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){#tab-analysis .grid2{gap:20px}}
+/* phone: portfolio summary as stacked rows (metric + amount, fund name underneath) so nothing runs off the card */
+@media(max-width:600px){
+  #tab-analysis .grid2 .card{padding:16px 14px}
+  #tab-analysis .atable{display:block;width:100%}
+  #tab-analysis .atable thead{display:none}
+  #tab-analysis .atable tbody{display:block}
+  #analysis tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:10px 2px;border-bottom:1px solid var(--line)}
+  #analysis tr:last-child{border-bottom:0}
+  #analysis td{display:block;padding:0;border:0;min-width:0!important;max-width:none!important;white-space:normal}
+  #analysis td:nth-child(1){grid-column:1;grid-row:1;color:var(--mute);font-size:.86rem}
+  #analysis td:nth-child(3){grid-column:2;grid-row:1;text-align:right;white-space:nowrap;padding-left:0}
+  #analysis td:nth-child(2){grid-column:1/-1;grid-row:2;margin-top:3px;font-size:.84rem;line-height:1.35;color:var(--text)}
+  #analysis td.nofund{display:none}
+  #analysis td.empty{grid-column:1/-1;display:block}
+  #tab-analysis .scroll{overflow:visible}
+  #tab-analysis .cv{height:260px}
+  #tab-analysis .cv.tall{height:380px}
+}
+@media(min-width:821px){.secform.hasholder{grid-template-columns:1.8fr 1.8fr 1fr 1fr 1.2fr auto}}
+td .secedit{display:block;width:100%;box-sizing:border-box}
+.secedit+.secedit{margin-top:6px}
+tr.editing td{vertical-align:top}
+tr.editing .rowact{white-space:nowrap}
+
+/* saved-passwords table (pages 3 and 4): roomy edit row, long names wrap instead of being cut off */
+@media(min-width:821px){
+  #page3 table,#page4 table{table-layout:auto}
+  #page3 td:nth-child(2),#page4 td:nth-child(2),#page4 td:nth-child(3){white-space:normal;word-break:break-word;max-width:260px;line-height:1.35}
+  #page3 tr.editing td,#page4 tr.editing td{vertical-align:middle;max-width:none}
+  #page3 .secedit,#page4 .secedit{min-width:115px}
+  #page3 .secedit[data-field=name],#page4 .secedit[data-field=name],#page4 .secedit[data-field=holders]{min-width:185px}
+  #page3 .secedit[data-field=password],#page4 .secedit[data-field=password]{min-width:135px}
+  #page4 .secedit[data-field=pin]{min-width:95px}
+  #page3 .secedit+.secedit,#page4 .secedit+.secedit{margin-top:0}
+}
+
+textarea.secedit{resize:none;line-height:1.35;display:block;width:100%;box-sizing:border-box}
+@media(min-width:821px){#page3 tr.editing .rowact .btn,#page4 tr.editing .rowact .btn{display:block;margin:0 0 5px 0;width:100%}}
+
+.sumh{margin:6px 2px 12px;font:600 .95rem Sora,system-ui,sans-serif;color:var(--cy)}
+#sumPdfs .kpis{margin-bottom:26px}
+
+.sumh small{color:var(--mute);font-weight:400;margin-left:8px}
+#anaWrap .grid2,#anaWrap>.card{margin-bottom:22px}
+
+/* Annually & Monthly Expenses (page 2) */
+.month{border-bottom:1px solid var(--line)}
+.month summary{display:flex;align-items:baseline;gap:10px;padding:12px 4px;cursor:pointer;font-weight:600}
+.month summary::before{content:"\25B8";color:var(--cy)}
+.month[open] summary::before{content:"\25BE"}
+.month summary small{color:var(--mute);font-weight:400}
+.month summary b{margin-left:auto;font-variant-numeric:tabular-nums}
+.month .atable{width:100%}
+.month .atable td:first-child{width:1%;white-space:nowrap}
+.month .atable td:nth-child(2){max-width:none}
+@media(max-width:600px){#tabs2{max-width:100%;flex-wrap:wrap;justify-content:center;border-radius:18px}#tabs2 .ttab-btn{padding:7px 8px;font-size:.74rem;line-height:1.25}}
+
+#lockState{background:none;font-family:inherit;cursor:pointer}#lockState:hover{border-color:var(--cy)}
+
+/* phone: Investments tables scroll sideways inside their own card; form boxes stack */
+@media(max-width:600px){
+  #t-tab-investments .scroll{overflow-x:auto;max-width:100%}
+  #t-tab-investments .atable td:nth-child(2){min-width:90px}
+  #ivForm label,#ivForm input{width:100%}
+}
+
+/* compact analysis boxes, pages 1 and 2 */
+#tab-analysis .kpis,#t-tab-analysis .kpis{gap:10px;margin-bottom:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#tab-analysis .kpi,#t-tab-analysis .kpi{padding:8px 12px 8px 16px}
+#tab-analysis .kpi b,#t-tab-analysis .kpi b{font-size:1.1rem}
+#tab-analysis .card,#t-tab-analysis .card{padding:12px 14px;margin-bottom:12px}
+#tab-analysis .grid2,#t-tab-analysis .grid2,#t-tab-analysis .grid2e{gap:12px;margin-bottom:12px}
+#tab-analysis .grid2 .card,#t-tab-analysis .grid2 .card,#t-tab-analysis .grid2e .card{margin-bottom:0}
+#tab-analysis h2,#t-tab-analysis h2{font-size:.95rem;margin:0 0 6px}
+#tab-analysis .cv,#t-tab-analysis .cv{height:200px}
+#tab-analysis .cv.tall,#t-tab-analysis .cv.tall{height:280px}
+#tab-analysis th,#tab-analysis td,#t-tab-analysis th,#t-tab-analysis td{padding-top:6px;padding-bottom:6px}
+body:has(.ttab-btn[data-tab=analysis].active) .kpis{gap:10px;margin-bottom:12px}
+body:has(.ttab-btn[data-tab=analysis].active) .kpi{padding:7px 12px 7px 16px}
+body:has(.ttab-btn[data-tab=analysis].active) .kpi b{font-size:1.1rem;margin-top:0}
+#tab-analysis th,#tab-analysis td,#t-tab-analysis th,#t-tab-analysis td{padding-top:3px;padding-bottom:3px;font-size:.8rem;line-height:1.3}
+
+/* compact summary tab */
+#tab-summary .kpis{gap:10px;margin-bottom:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#tab-summary #sumPdfs .kpis{margin-bottom:12px}
+#tab-summary .kpi{padding:8px 12px 8px 16px}
+#tab-summary .kpi b{font-size:1.1rem;margin-top:0}
+#tab-summary .card{padding:12px 14px;margin-bottom:12px}
+#tab-summary h2,#tab-summary h3{font-size:.95rem;margin:0 0 6px}
+#tab-summary th,#tab-summary td{padding-top:3px;padding-bottom:3px;font-size:.8rem;line-height:1.3}
+
+/* summary: one slim row per statement */
+#tab-summary #sumPdfs{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:8px 14px}
+#tab-summary .sumh{margin:0;font-size:.82rem}
+#tab-summary #sumPdfs .kpis{margin:0;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#tab-summary .kpi{padding:5px 10px 5px 13px;animation:none}
+#tab-summary .kpi span{display:block;font-size:.68rem;line-height:1.3}
+#tab-summary .kpi b{font-size:.95rem;line-height:1.35}
+#tab-summary .kpi .pill{position:absolute;top:4px;right:6px;margin:0;padding:0 6px;font-size:.66rem}
+@media(max-width:700px){#tab-summary #sumPdfs{grid-template-columns:minmax(0,1fr)}#tab-summary #sumPdfs .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* page 1 tabs on a phone */
+@media(max-width:480px){#tabs1 .tab-btn,.ntab-btn{flex:1 1 auto;min-width:0;padding-left:6px;padding-right:6px;font-size:.82rem}}
+
+#rows tr.chg td{font-size:.78rem;color:var(--mute);padding-top:2px}#rows tr.chg td.gain{color:#3dffa2}#rows tr.chg td.loss{color:#ff5c85}
+
+/* grouped fund rows: entries by date, then the difference */
+#rows tr.chg td{font-size:inherit;color:inherit;padding:10px 12px;background:rgba(255,255,255,.035)}
+#rows tr.chg td.gain{color:#3dffa2}#rows tr.chg td.loss{color:#ff5c85}
+#rows .badge{display:inline-block;padding:3px 14px;border-radius:99px;border:1px solid var(--cy);background:rgba(39,229,255,.12);font-size:.78rem}
+#rows tr.first td{border-top:2px solid var(--line)}
+@media(max-width:600px){#tbl #rows td:empty{display:none}}
+
+/* compact size: same layout, tighter spacing and smaller text */
+html{font-size:14px}
+main{padding-left:8px!important;padding-right:8px!important}
+.card{padding:10px!important}
+#tbl th,#tbl td{padding:4px 4px!important;font-size:11px!important;line-height:1.3}
+#tbl th{font-size:9.5px!important;letter-spacing:0!important}
+#tbl td:nth-child(2){white-space:normal!important;min-width:90px}
+#tbl .del,#tbl .badge{padding:1px 7px!important;font-size:10px!important}
+@media(max-width:600px){
+  #tbl #rows tr{padding:6px 9px!important;margin-bottom:6px!important}
+  #tbl #rows td{padding:2px 0!important}
+}
+
+/* phone layout for Holdings */
+#cards{display:none}
+@media(max-width:600px){
+  #cards{display:block}
+  .scroll:has(#tbl),#tbl,#pgInfo+.hint,#tab-holdings .hint{display:none!important}
+  .fcard{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px;margin-top:8px}
+  .fcard h3{margin:0;font-size:13px;line-height:1.35}
+  .fcard p{display:flex;justify-content:space-between;align-items:center;margin:3px 0 5px;font-size:11px;color:var(--mute)}
+  .ft{width:100%;table-layout:fixed;border-collapse:collapse}
+  .ft th,.ft td{padding:3px 1px;font-size:10.5px;text-align:right;overflow-wrap:anywhere;border-bottom:1px solid var(--line);vertical-align:top}
+  .ft th{font-weight:400;color:var(--mute);text-transform:none;letter-spacing:0;white-space:normal;background:none;position:static}
+  .ft th:first-child{text-align:left;width:21%}
+  .ft small{display:block;font-size:9.5px;opacity:.85}
+  .ft tr:last-child>*{border-bottom:0;padding-top:6px}
+  .ft .del{padding:4px 9px;font-size:11px}
+  .fcard summary{font-size:12px;color:var(--cy);padding:6px 0}
+}
+
+/* ===== layout tidy-up (build 1239) ===== */
+/* background: still gradients. The rotating layer left a slanted hard edge across the screen */
+body::before{inset:0;transform:none;animation:none;will-change:auto}
+.lockpill em{font-style:normal}
+
+/* header: title and buttons on one line, tabs as an even full-width bar underneath */
+@media(max-width:820px){
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 8px;padding:10px 12px}
+  .brand{grid-row:1;grid-column:1;min-width:0;gap:10px}
+  .brand>div{min-width:0}
+  .brand h1{font-size:1.1rem;line-height:1.25;white-space:nowrap}
+  .brand p{font-size:.7rem;line-height:1.3}
+  .logo{flex:none}
+  .topbar .lockpill{grid-row:1;grid-column:2;margin:0;padding:6px 10px}
+  .topbar #tourBtn{grid-column:3}
+  .topbar .tabs{grid-row:2;grid-column:1/-1;margin:0;display:grid;gap:4px}
+  #tabs1{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #tabs2{grid-template-columns:repeat(6,minmax(0,1fr));border-radius:20px;max-width:none}
+  #tabs2 .ttab-btn{grid-column:span 2}
+  #tabs2 .ttab-btn:nth-child(n+4){grid-column:span 3}
+  .topbar .tabs button{min-width:0;padding:7px 4px;font-size:.82rem;text-align:center}
+}
+@media(max-width:360px){.brand p,.logo{display:none}}
+
+@media(max-width:600px){
+  main{padding-top:14px;overflow-x:clip}
+  .grid2,.grid2e,#tab-analysis .grid2,#t-tab-analysis .grid2,#t-tab-analysis .grid2e{grid-template-columns:minmax(0,1fr)}
+
+  /* total boxes: two to a row; an odd last one takes the full width */
+  #page2 .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  #page2 .kpis>.kpi:last-child:nth-child(odd){grid-column:1/-1}
+  #page2 .kpi{padding:9px 10px 9px 14px}
+  #page2 .kpi b{font-size:1.1rem;overflow-wrap:anywhere}
+
+  /* toolbar buttons share one even row */
+  .toolbar .chips,.toolbar .chip{flex:1}
+  .toolbar .chips{flex-basis:100%}
+  .toolbar .actions{gap:8px}
+  .toolbar .actions .btn{flex:1 1 auto;padding-left:8px;padding-right:8px}
+
+  /* investment form: tidy two-column grid */
+  #ivForm{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #ivForm label{min-width:0;font-size:.82rem;color:var(--mute)}
+  #ivForm label:first-of-type,#ivForm .btn{grid-column:1/-1}
+  #ivForm input{display:block;min-width:0;height:42px;-webkit-appearance:none;appearance:none}
+
+  /* investment, SIP and monthly tables: rows laid out to fit the screen */
+  #t-tab-investments .scroll{overflow:visible;border:0}
+  #t-tab-investments .atable,#t-tab-investments .atable tbody{display:block;width:100%}
+  #t-tab-investments .atable thead{display:none}
+  #t-tab-investments .atable tr{display:grid;column-gap:10px;row-gap:2px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line)}
+  #t-tab-investments .atable td{display:block;padding:0!important;border:0;min-width:0!important;max-width:none!important;white-space:normal;overflow-wrap:anywhere;text-align:left}
+  #t-tab-investments .atable td.n{white-space:nowrap;text-align:right}
+  #t-tab-investments td .btn{padding:4px 8px;font-size:.78rem}
+  #t-tab-investments td[colspan]{grid-column:1/-1}
+
+  #ivRows tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #ivRows td:first-child{grid-column:1/-1;font-weight:600}
+  #ivRows td.n{text-align:left}
+  #ivRows td:nth-child(n+2):nth-child(-n+5):not(:empty)::before{display:block;color:var(--mute);font-size:.7rem}
+  #ivRows td:nth-child(2):not(:empty)::before{content:"Invested"}
+  #ivRows td:nth-child(3):not(:empty)::before{content:"Invested on"}
+  #ivRows td:nth-child(4):not(:empty)::before{content:"Withdrawn"}
+  #ivRows td:nth-child(5):not(:empty)::before{content:"Withdrawn on"}
+  #ivRows td:last-child:not([colspan]){grid-column:1/-1;text-align:right;margin-top:4px}
+
+  [data-plan] tr{grid-template-columns:minmax(0,1fr) auto auto}
+  [data-plan] td:last-child{grid-column:3;grid-row:1/span 2}
+  [data-plan=sip] td:nth-child(1){grid-column:1;grid-row:1}
+  [data-plan=sip] td:nth-child(2){grid-column:1;grid-row:2;color:var(--mute);font-size:.76rem}
+  [data-plan=sip] td:nth-child(3){grid-column:2;grid-row:1/span 2}
+  [data-plan=lumps] td:nth-child(1){grid-column:1;grid-row:2;color:var(--mute);font-size:.76rem}
+  [data-plan=lumps] td:nth-child(2){grid-column:1;grid-row:1}
+  [data-plan=lumps] td:nth-child(3){grid-column:2;grid-row:1/span 2}
+  /* while editing a row, the boxes stack full width */
+  #t-tab-investments [data-plan] tr:has(input){grid-template-columns:minmax(0,1fr);row-gap:6px}
+  #t-tab-investments [data-plan] tr:has(input) td{grid-column:1;grid-row:auto}
+  [data-plan] td input{min-width:0!important}
+
+  /* portfolio summary: metric and amount on one line, fund name underneath */
+  #anaWrap .atable,#anaWrap .atable tbody{display:block;width:100%}
+  #anaWrap .atable thead{display:none}
+  #anaWrap .scroll{overflow:visible}
+  #anaWrap tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:7px 2px;border-bottom:1px solid var(--line)}
+  #anaWrap tr:last-child{border-bottom:0}
+  #anaWrap td{display:block;border:0;padding:0!important;min-width:0!important;max-width:none!important;white-space:normal}
+  #anaWrap td:nth-child(1){grid-column:1;grid-row:1;color:var(--mute)}
+  #anaWrap td:nth-child(3){grid-column:2;grid-row:1;text-align:right;white-space:nowrap}
+  #anaWrap td:nth-child(2){grid-column:1/-1;grid-row:2}
+  #anaWrap td.nofund{display:none}
+  #anaWrap td.empty{grid-column:1/-1}
+
+  /* password pages: title left, count underneath it */
+  #page3 .asof,#page4 .asof{text-align:left}
+}
+
+/* saved passwords on narrow screens: one card per entry, buttons in an even row */
+@media(max-width:820px){
+  #page3 .scroll,#page4 .scroll{overflow:visible;border:0}
+  #page3 table,#page4 table,#page3 tbody,#page4 tbody{display:block;width:100%}
+  #page3 thead,#page4 thead{display:none}
+  #page3 table tr,#page4 table tr{display:block;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+  #page3 table td,#page4 table td{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border:0;min-width:0;max-width:none;white-space:normal;word-break:break-word;text-align:right}
+  #page3 table td.sn,#page4 table td.sn{display:none}
+  #page3 table td[data-label]::before,#page4 table td[data-label]::before{content:attr(data-label);color:var(--mute);font-size:.72rem;text-align:left}
+  #page3 table td.rowact,#page4 table td.rowact{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:8px 0 0}
+  #page3 table .rowact .btn,#page4 table .rowact .btn,#page3 table .rowact .del,#page4 table .rowact .del{display:block;width:100%;margin:0;padding:6px 0;font-size:.78rem}
+  #page3 table td.empty,#page4 table td.empty{display:block;text-align:center;padding:14px 0}
+  #page3 table tr.editing td:not(.rowact),#page4 table tr.editing td:not(.rowact){display:block;text-align:left}
+}
+/* add-entry forms: boxes shrink to their column instead of running off the right edge */
+#addForm input,#tAddForm input{min-width:0;width:100%}
+@media(max-width:600px){#tAddForm{grid-template-columns:repeat(2,minmax(0,1fr))}#tAddForm .btn{grid-column:1/-1}}
+#secLockState{background:none;font-family:inherit;cursor:pointer}
+#page3 table td.pw::before,#page4 table td.pw::before{font-family:'IBM Plex Sans',system-ui,sans-serif;letter-spacing:0}
+#page3 table td.pw,#page4 table td.pw{padding-left:0;padding-right:0}
+@media(max-width:600px){#t-tab-investments #ivRows td.n{text-align:left}}
+#page3 table tr.editing td.sn,#page4 table tr.editing td.sn{display:none}
+[data-plan] td input{font-size:14px}
+/* PC and tablet: investment form boxes in even columns */
+@media(min-width:601px){#ivForm{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#ivForm input{width:100%;min-width:0;height:42px}}
+
+/* a repeated fund entry that is left out of the totals */
+.nc{display:block;color:var(--mute);font-size:.68rem;font-weight:400;white-space:nowrap}
+
+/* messages sit above the page buttons, never behind them */
+.toast{z-index:2000;bottom:calc(92px + env(safe-area-inset-bottom));width:max-content}
+/* Stored PDFs: heading on its own line when the buttons need the room */
+
+/* page 4 bank entry edit boxes */
+#bankRows td .secedit+.secedit{margin-top:6px}
+#bankRows td input.secedit{width:100%}
+/* page 4 bank form on wider screens: names, then holders and user ID, then password, PIN and Save */
+@media(min-width:821px){#bankForm.secform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#bankForm.secform>*{min-width:0;width:100%;grid-column:auto}}
+
+/* page controls stay on screen, so there is no scrolling to the bottom to turn a page */
+html,body{overflow-x:clip}  /* "hidden" here stops anything from sticking */
+.pagenav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:auto}
+body{padding-bottom:70px}
+.card{scroll-margin-top:130px}
+.recnav{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:15;width:max-content;max-width:100%;margin-inline:auto;padding:6px 10px;gap:10px;background:rgba(8,16,30,.95);border:1px solid var(--line);border-radius:999px}
+.recnav span{min-width:90px}
+@media print{body{padding-bottom:0}.pagenav,.recnav{display:none!important}}
+
+div.wdt{display:grid;grid-template-columns:repeat(3,minmax(0,170px)) 90px;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:max-content;max-width:100%}
+div.wdt>*{padding:5px 8px;border-right:1px solid var(--line);min-width:0;align-self:center}
+div.wdt>b{border-bottom:1px solid var(--line);color:var(--cy);font-size:.72rem;text-transform:uppercase;align-self:stretch}
+div.wdt input{width:100%;min-width:0;border:0;border-radius:0;padding:5px 8px}
+@media(max-width:600px){div.wdt{grid-template-columns:1.4fr 1fr 1fr 44px;width:100%;font-size:11px}div.wdt>*,div.wdt input{padding:4px 3px;font-size:11px}}
+#rows tr.wd input{width:100%;min-width:0;padding:3px 6px;font-size:inherit;text-align:right}#rows tr.wd input[type=date]{text-align:left}
+/* smaller Withdrawn boxes */
+#rows tr.wd input{width:100px;padding:1px 5px;height:22px;font-size:11px;border-radius:5px}
+#rows tr.wd input[type=date]{width:118px}
+#rows tr.wd td:nth-child(5),#rows tr.wd td:nth-child(6),#rows tr.wd td:nth-child(9){text-align:right}
+/* text in a box ends exactly where the numbers above end: 5px padding + 1px border pulled outward */
+#rows tr.wd input[inputmode=decimal]{text-align:right!important;margin:0 -6px 0 0!important;padding:1px 5px!important;border-width:1px;font-size:inherit!important;font-variant-numeric:tabular-nums}
+
+/* faint column lines in every table */
+table th,table td{border-right:1px solid rgba(154,170,205,.14)}
+table tr>:last-child{border-right:0}
+
+/* wide screens: keep password-page text clear of the column lines */
+@media(min-width:821px){#page3 table td.pw,#page4 table td.pw{padding-left:12px;padding-right:12px}}
+
+/* phone cards: Withdrawn status comes first */
+div.wdt{grid-template-columns:90px repeat(3,minmax(0,170px))}
+@media(max-width:600px){div.wdt{grid-template-columns:66px 1.3fr 1fr .85fr}div.wdt>b{font-size:9px}}
+
+/* phone cards: divider between boxes, numbers on the right */
+div.wdt>input{border-right:1px solid var(--line)}
+div.wdt>input[inputmode=decimal]{text-align:right}
+div.wdt>:last-child{border-right:0}
+div.wdt>b:nth-of-type(n+3){text-align:right}
+
+/* password pages: keep Tour next to the lock button */
+.topbar.no-tabs #tourBtn{margin-left:0}
+
+/* bank names and holders: one line, wrapping only when too narrow */
+.parts{display:block;min-width:0}
+#page4 td:nth-child(2)::before{flex-shrink:0}
+.part{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#page4 td:nth-child(2){max-width:none!important}
+@media(min-width:821px){.part{white-space:nowrap}}
+
+/* page 4 saved rows on wider screens: buttons in two rows, so Delete is never cut off */
+@media(min-width:821px){#bankRows tr:not(.editing) td.rowact{display:table-cell;white-space:normal;width:150px;min-width:150px}#bankRows tr:not(.editing) td.rowact button{margin:2px}}
+@media(min-width:821px){#page4 table th,#page4 table td{padding-left:8px!important;padding-right:8px!important}}
+@media(min-width:1200px){main:has(>#page4:not([hidden])){max-width:1400px}}
+@media(min-width:1340px){#bankRows td:nth-child(2) .parts{white-space:nowrap}}
+@media(max-width:600px){#bankRows td:nth-child(2){flex-wrap:wrap}#bankRows td:nth-child(2) .parts{margin-left:auto;text-align:right}}
+@media(min-width:821px){#bankRows tr:not(.editing) td.rowact{text-align:center}#bankRows tr:not(.editing) td.rowact button{width:62px;margin:2px;padding-left:0;padding-right:0;text-align:center;vertical-align:middle;box-sizing:border-box;height:28px}}
+
+/* Withdrawn card: date and amount only */
+div.wdt{grid-template-columns:90px repeat(2,minmax(0,170px))}
+@media(max-width:600px){div.wdt{grid-template-columns:66px 1.3fr 1fr}}
+
+/* Withdrawn row and phone card: labels and values in purple */
+#rows tr.wd td,#rows tr.wd td *,div.wdt,div.wdt *{color:#c084fc!important;-webkit-text-fill-color:#c084fc}
+#rows tr.wd input::-webkit-datetime-edit,div.wdt input::-webkit-datetime-edit{color:#c084fc!important;-webkit-text-fill-color:#c084fc!important}
+#rows tr.wd input::-webkit-datetime-edit-fields-wrapper,#rows tr.wd input::-webkit-datetime-edit-day-field,#rows tr.wd input::-webkit-datetime-edit-month-field,#rows tr.wd input::-webkit-datetime-edit-year-field,#rows tr.wd input::-webkit-datetime-edit-text{color:#c084fc!important;-webkit-text-fill-color:#c084fc!important}
+#rows tr.wd .wdyn b.gain,div.wdt .wdyn b.gain{color:#3ee78f!important;-webkit-text-fill-color:#3ee78f}
+#rows tr.wd .wdyn b.loss,div.wdt .wdyn b.loss{color:#ff5c7a!important;-webkit-text-fill-color:#ff5c7a}
+
+/* funds added by hand: yellow text, white values */
+#tbl tr.man td,.fcard.man h3,.fcard.man p span,.fcard th.mandate{color:#ffe14d!important}
+#tbl tr.man td.n:not(.sn),#tbl tr.man td.n:not(.sn) *,.fcard td[data-man],.fcard td[data-man] *{color:#fff!important}
+#tbl td.manid,.fcard.man h3,.fcard.man p span:first-child{color:#ffe14d!important}
+#tbl tr.man td.n.plv.gain,.fcard td[data-man].gain,.fcard td[data-man].gain *{color:var(--gain)!important}
+#tbl tr.man td.n.plv.loss,.fcard td[data-man].loss,.fcard td[data-man].loss *{color:var(--loss)!important}
+
+/* funds from uploaded statements: pure white scheme name and folio, no glow */
+#rows tr:not(.chg):not(.wd) td:nth-child(2):not(.manid),#rows tr:not(.chg):not(.wd) td:nth-child(4):not(.manid),.fcard:not(.man) h3,.fcard:not(.man) p span:first-child{color:#ffffff!important}
+
+/* funds added by hand: white date */
+#tbl tr.man td:nth-child(3),.fcard th.mandate{color:#fff!important}
+
+/* monthly SIP tracker (Investments page) */
+#sipTracker{max-width:620px;margin:0 auto 10px}
+.st-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.st-bar b{flex:1;text-align:center}
+.st-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;text-align:center}
+.st-sum div{border:1px solid var(--line);border-radius:8px;padding:4px}
+.st-sum span{display:block;color:var(--mute);font-size:.72rem}
+.st-list{max-height:min(60vh,520px);min-height:220px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:10px}
+.st-head{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:5px 8px;background:#132038;font-size:.8rem}
+.st-head b{margin-right:auto}
+.st-row{display:grid;grid-template-columns:20px 46px minmax(0,1fr) 82px;align-items:center;gap:6px;padding:3px 8px;border-top:1px solid var(--line);font-size:.85rem}
+.st-row.edit{grid-template-columns:20px 48px minmax(0,1fr) 72px 30px}
+.st-row.paid .st-name{color:var(--gain)}
+.st-row small{color:var(--mute)}
+#sipTracker input{min-width:0;width:100%;padding:3px 6px}
+#sipTracker input[type=checkbox]{width:16px;height:16px;padding:0}
+#sipTracker input.n{text-align:right}
+.st-head input{width:80px!important}
+.st-head input.st-bank{width:130px!important;font-weight:700}
+.st-head i{font-style:normal}
+.st-head .btn{padding:3px 8px}
+.st-ok{color:var(--gain)}.st-due{color:var(--loss)}
+#t-tab-investments:not([hidden]){display:flex;flex-direction:column}
+#sipTracker{order:-1;box-sizing:border-box;width:100%}
+.st-row [data-del]{background:transparent;color:var(--loss);border:1px solid var(--line);border-radius:8px;padding:6px 0;cursor:pointer}
+
+/* tracker tables 2 and 3 */
+.st-title{margin:36px 0 8px;font-size:.9rem}
+.st-table{border:1px solid var(--line);border-radius:10px;max-height:360px;overflow-y:auto}
+.st-table .st-row{min-height:30px}
+.st-row.bank{grid-template-columns:minmax(0,1fr) 90px 90px}
+.st-row.due{grid-template-columns:46px 70px minmax(0,1fr) 62px}
+.st-row.due label{display:flex;align-items:center;gap:4px}
+.st-table .n{text-align:right}
+.st-row.th,.st-row.total{position:sticky;z-index:1;background:#132038;font-weight:600}
+.st-row.th{top:0;border-top:0}
+.st-row.total{bottom:0}
+#sipTracker.card{background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none}
+#sipTracker .st-box{margin:0 0 24px}
+#sipTracker .st-title{margin:0 0 8px}
+/* bank totals: month grid, scrolls sideways */
+#stBanks{overflow-x:auto;max-height:none}
+#sipTracker .st-grid{width:max-content;min-width:0;border-collapse:separate;border-spacing:0;font-size:.76rem;font-variant-numeric:tabular-nums}
+#sipTracker .st-grid :is(th,td){padding:3px 5px;min-width:58px;text-align:right;white-space:nowrap;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+#sipTracker .st-grid th{position:sticky;left:0;z-index:1;background:#132038;text-align:left;text-transform:none;letter-spacing:0}
+#sipTracker .st-grid :is(thead,tfoot) :is(th,td){background:#132038;font-weight:600}
+#sipTracker .st-grid input{width:60px;padding:2px 3px;text-align:right;font-size:.76rem;border-color:transparent;background:transparent}
+#sipTracker .st-grid input:focus{border-color:var(--line)}
+#sipTracker .st-grid th input{width:96px;text-align:left;font-weight:600}
+#sipTracker .st-rmbank{width:24px;height:24px;margin-left:4px;padding:0;border:0;border-radius:6px;background:transparent;color:inherit;color:#ff5a6e;font-size:1.2rem;cursor:pointer}
+#sipTracker .st-rmbank:is(:hover,:focus-visible){opacity:1;background:rgba(255,90,110,.2);color:#ff7b8a}
+#sipTracker .st-give{width:100%;min-width:0;padding:2px 4px;text-align:right}
+#sipTracker .st-row.due{gap:0;padding:0;align-items:stretch;grid-template-columns:54px 84px minmax(0,1fr) 76px}
+#sipTracker .st-row.due>*{display:flex;align-items:center;min-width:0;padding:3px 6px;border-right:1px solid var(--line)}
+#sipTracker .st-row.due>:last-child{border-right:0;justify-content:center}
+#sipTracker .st-row.due>:nth-child(2){justify-content:center;text-align:center}
+#sipTracker .st-row.due>.st-name,#sipTracker .st-row.due.total>span{display:block;align-content:center}
+#sipTracker .st-row.due>input.st-give{width:auto;margin:2px 4px;padding:2px;text-align:center;border:1px solid var(--line)}
+#bkTotal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+#bkTotal .kpi{padding:8px 10px 8px 16px}
+#bkTotal .kpi span{display:block}
+#bkTotal .kpi b{font-size:1.1rem;overflow-wrap:anywhere}
+.st-bankhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+#sipTracker .st-bankhead .st-title{margin:0}
+.st-bankbtns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto}
+.st-addbank,.st-removebank{padding:3px 10px}
+#sipTracker .st-removebank{color:#fff;background:#d92d3f;border-color:#d92d3f}
+
+/* red "Delete all" button, top right */
+.delrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.delrow h2{margin:0}
+.delsub{display:flex;justify-content:flex-end;margin-bottom:10px}
+.delsub .search{flex:1}
+.delall{background:#d9283f;color:#fff;border:1px solid #ff5c85;border-radius:9px;padding:7px 14px;font:600 .82rem Sora,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.delall:hover{background:#f03650}
+
+* + .delrow{margin-top:20px}
+
+/* phone: "From bank statements" as name and amount on one line, date and button underneath */
+@media (max-width:600px){
+  #t-tab-investments .atable #bkRows tr{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding:12px 2px}
+  #t-tab-investments #bkRows td:nth-child(1){grid-column:1;grid-row:2;color:var(--mute);font-size:.78rem}
+  #t-tab-investments #bkRows td:nth-child(2){grid-column:1;grid-row:1;font-weight:600;align-self:start}
+  #t-tab-investments #bkRows td.n{grid-column:2;grid-row:1;align-self:start;font-weight:600}
+  #t-tab-investments #bkRows td.n::before{content:attr(data-label);display:block;color:var(--mute);font-size:.7rem;font-weight:400}
+  #t-tab-investments #bkRows td.none{display:none}
+  #t-tab-investments #bkRows td:last-child:not([colspan]){grid-column:2;grid-row:2;justify-self:end}
+  #t-tab-investments #bkRows td[colspan]{grid-column:1/-1;grid-row:auto}
+}
+/* no up and down arrows on any number box */
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* Delete on the Withdrawn row */
+.wdx{padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--mute);font:inherit;font-size:.8rem;cursor:pointer}
+.wdx:hover{color:var(--loss);border-color:var(--loss)}
+div.wdt .wdx{grid-column:1/-1;justify-self:end;margin:6px}
+
+/* summary: gold for hand-added funds, violet for withdrawals */
+#tab-summary .manual{--acc:#ffe14d}
+#tab-summary .wdsum{--acc:#c78bff}
+#tab-summary h3.manual,#tab-summary h3.wdsum,#tab-summary .manual .kpi span,#tab-summary .wdsum .kpi span{color:var(--acc)}
+#tab-summary .manual .kpi::before,#tab-summary .wdsum .kpi::before{background:var(--acc);box-shadow:0 0 14px var(--acc)}
+
+/* Expenditure has four tabs: two even rows on a phone */
+@media(max-width:600px){#tabs2:not(:has([data-tab=investments])) .ttab-btn{grid-column:span 3}}
+/* compact "From bank statements" */
+#t-tab-investments .card:has(#bkRows){max-width:862px;margin-inline:auto;padding:10px}
+#t-tab-investments .card:has(#bkRows) h2{font-size:.9rem;margin:0 0 8px}
+#t-tab-investments #bkTotal{gap:8px;margin:0 0 8px}
+#t-tab-investments #bkTotal .kpi{padding:4px 8px 4px 12px}
+#t-tab-investments #bkTotal .kpi span{font-size:.68rem}
+#t-tab-investments #bkTotal .kpi b{font-size:.95rem;margin:0}
+#t-tab-investments .atable:has(#bkRows) th{padding:4px 8px;font-size:.66rem}
+#t-tab-investments .atable #bkRows td{padding:3px 8px;font-size:.74rem;line-height:1.3}
+#t-tab-investments .atable #bkRows button{padding:1px 8px;font-size:.68rem;min-height:0;border-radius:6px;white-space:nowrap}
+@media(min-width:601px){#t-tab-investments .atable #bkRows td:not(:nth-child(2)){white-space:nowrap;width:1%}}
+@media(max-width:600px){#t-tab-investments .atable #bkRows tr{padding:5px 2px;row-gap:2px}#t-tab-investments .atable #bkRows td{padding:0}}
+/* "From bank statements" scrolls inside its card; headings stay on top */
+#t-tab-investments .scroll:has(#bkRows){max-height:360px;overflow-y:auto;overscroll-behavior:contain}
+#t-tab-investments .scroll:has(#bkRows) th{position:sticky;top:0;z-index:2;background:#0b1424}
+@media(max-width:600px){#t-tab-investments .scroll:has(#bkRows){max-height:55vh}}
+
+#sipTracker .st-row.auto{display:flex;align-items:center;gap:6px}
+#sipTracker .st-row.auto .st-name{flex:1;min-width:0}
+#sipTracker .st-row.auto input.n{width:80px;flex:none}
+
+/* bank statement entries come first on the Investment page */
+#t-tab-investments .card:has(#bkRows){order:-2;box-sizing:border-box;width:100%;margin-bottom:10px}
+.st-head.st-foot{position:static;justify-content:flex-end;border-top:1px solid var(--line)}
+
+/* horizontal line between one bank and the next */
+#sipTracker .st-list .st-head:not(.st-foot):not(:first-child){border-top:2px solid var(--mute)}
+/* vertical lines between the columns of the fund rows */
+#sipTracker .st-list .st-row{gap:0;align-items:stretch;padding-top:0;padding-bottom:0}
+#sipTracker .st-list .st-row>*{align-self:stretch;display:flex;align-items:center;padding:3px 6px}
+#sipTracker .st-list .st-row>*+*{border-left:1px solid var(--line)}
+#sipTracker .st-list .st-row>input[type=checkbox]{align-self:center;padding:0}
+#sipTracker .st-list .st-row>input:not([type=checkbox]){align-self:center;margin:3px 0 3px 6px}
+#sipTracker .st-list .st-row:not(.edit):not(.auto){grid-template-columns:28px 58px minmax(0,1fr) 88px}
+#sipTracker .st-list .st-row:not(.edit)>.st-name{border-right:1px solid var(--line)}
+/* vertical lines in the Budget / Paid / Left line under each bank */
+#sipTracker .st-head.st-foot{gap:0;align-items:stretch;padding-top:0;padding-bottom:0}
+#sipTracker .st-head.st-foot>span{padding:5px 10px;border-left:1px solid var(--line)}
+/* bank totals: months down, banks across */
+#sipTracker #stBanks{overflow:auto;scroll-snap-type:y mandatory}
+#sipTracker #stBanks .st-grid tbody tr>:nth-child(2){scroll-snap-align:start}  /* height is set to 6 rows in sip.js */
+#sipTracker #stBanks .st-grid thead th{top:0;z-index:2}
+#sipTracker #stBanks .st-grid thead th:not(:first-child){left:auto}
+#sipTracker #stBanks .st-grid thead th:first-child{z-index:3}
+#sipTracker #stBanks .st-grid tfoot :is(th,td){position:sticky;bottom:0;z-index:2;border-top:1px solid var(--line)}
+#sipTracker #stBanks .st-grid tfoot th{z-index:3}
+@media print{#sipTracker #stBanks{height:auto!important;max-height:none!important;overflow:visible}}
+#sipTracker #stBanks .st-grid thead th{text-align:center}
+#sipTracker #stBanks .st-grid th input{text-align:center}
+
+/* opening December: received, withdrawn, balance */
+#sipTracker .st-grid .st-flow label{display:flex;align-items:center;justify-content:space-between;gap:3px;margin:2px 0;font-size:.66rem;color:var(--mute)}
+#sipTracker .st-grid .st-flow :is(input,output){box-sizing:border-box;width:46px;min-height:22px;padding:2px 4px;border:1px solid var(--line);border-radius:5px;text-align:right;font-size:.76rem;color:#e8f1ff}
+#sipTracker .st-grid .st-flow output{font-weight:700;border-color:transparent;cursor:default}
+#sipTracker #stBanks .st-grid th.st-xrow input{width:54px;text-align:left;padding:2px 0}
+#sipTracker .st-grid th.st-xrow .st-rmbank{width:18px;margin-left:0}
+
+/* mutual fund app form: name, user ID, password, PIN and Save on one line */
+@media(min-width:821px){#webForm.secform,#miscForm.secform,#mfappForm.secform{grid-template-columns:1.6fr 1fr 1fr 1fr auto}}
+
+/* keep the S.No cell while editing on wide screens, so the columns stay under their headings */
+@media(min-width:821px){#page3 table tr.editing td.sn,#page4 #mfappRows tr.editing td.sn{display:table-cell}}
+
+@media(max-width:820px){#tabs3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* NCD page pills sit next to the Contents button */
+#tabs3:not([hidden]) ~ a.btn{margin-left:0!important}
+
+/* FY Interest & Tax */
+.fybar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.fytable{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+.fytable th,.fytable td{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+.fytable input{width:84px;padding:6px;text-align:right}
+.fytable input[class^=d-]{text-align:left}.fytable input.d-isin{width:122px}.fytable input.d-dt{width:82px}.fytable input.d-amount{width:92px}.fytable input.d-rate{width:68px}
+.fytable .btn{padding:4px 8px}
+#newBlank .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+#newBlank .fybar{margin-bottom:0}
+#newBlank .fytable .fysum :is(th,td){background:rgba(255,255,255,.06)}
+#newBlank .fyover :is(th,td){padding:8px 6px;font-weight:700}
+#fySel,#oFy{appearance:none;-webkit-appearance:none;margin-left:8px;padding:7px 34px 7px 16px;border-radius:999px;border:1px solid var(--cy);color:var(--cy);font:600 .86rem Sora,system-ui,sans-serif;cursor:pointer;color-scheme:dark;
+ background:#0d1a2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2327e5ff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center}
+#fySel:hover,#fySel:focus-visible,#oFy:hover,#oFy:focus-visible{box-shadow:0 0 12px #27e5ff66;outline:0}
+#fySel option,#oFy option{background:#0d1a2e;color:var(--text)}
+.fyacts{display:flex;gap:8px;align-items:center}
+.fytable input.calc{color:var(--cy)}
+.fytable .fygroup th{color:var(--cy);font-size:.9rem;background:rgba(39,229,255,.1)}
+.fytable .fysub th{background:rgba(255,255,255,.04)}
+.fytable td.fyrow{white-space:nowrap}
+.fytable{border-collapse:separate;border-spacing:0}
+#newBlank .fyhead th{background:#0d1a2e;color:var(--cy);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em}
+
+/* FY preview and print page */
+#fyPreview,#fyPage button{font:600 .86rem Sora,system-ui,sans-serif;border-radius:999px;cursor:pointer;transition:.2s}
+#fyPreview{background:none;border:1px solid var(--cy);color:var(--cy);padding:6px 20px}
+#fyPreview:hover,#fyPreview:focus-visible{background:var(--cy);color:#03121a;box-shadow:0 0 16px #27e5ff88}
+body.fyprint{overflow:hidden}
+#fyPage{position:fixed;inset:0;z-index:50;overflow:auto;background:#070b14;padding:16px 10px}
+#fyPage .fysheet{min-height:100%;margin:0 auto;background:#fff;color:#0b1424;border-radius:var(--r);padding:18px 18px 32px}
+#fyPage .fytools{display:flex;justify-content:flex-end;gap:8px}
+#fyPage button{min-width:88px;padding:8px 18px;background:#0d1a2e;border:1px solid #0d1a2e;color:#fff}
+#fyPage button:hover,#fyPage button:focus-visible{background:var(--cy);border-color:var(--cy);color:#03121a;box-shadow:0 0 12px #27e5ffaa}
+#fyPage h2{margin:18px 0 4px}
+#fyPage .fynote{margin:0 0 10px;font-size:.8rem;color:#555}
+#fyPage .fywide{overflow-x:auto}
+#fyPage table{width:100%;min-width:2000px;table-layout:fixed;border-collapse:collapse;border:1px solid #9aa0aa;font-variant-numeric:tabular-nums}
+#fyPage col.sl{width:3%}
+#fyPage col.amt{width:3.7%}
+#fyPage th,#fyPage td{border:0;padding:4px;text-align:right;color:inherit;white-space:nowrap}
+#fyPage thead th{position:static;background:#fff;border:1px solid #9aa0aa;text-align:left;text-transform:none;letter-spacing:0}
+#fyPage tbody tr:hover{background:#eefcff}
+#fyPage td:first-child{text-align:center}
+#fyPage .fyname td{font-weight:700;text-align:left;padding-top:10px}
+#fyPage .fytot td{font-weight:700;border-top:1px solid #9aa0aa;border-bottom:1px solid #9aa0aa}
+/* preview font and month colours, as in the sheet: month (interest) red, Tax olive, Received blue */
+#fyPage .fysheet,#fyPage h2,#fyPage th,#fyPage button{font-family:Aptos,'Segoe UI',Carlito,Arial,sans-serif}
+#fyPage table{font-size:.82rem}
+#fyPage .c0{color:#e6004c}
+#fyPage .c1{color:#737300}
+#fyPage .c2{color:#0067b8}
+#fyPage .fysheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{
+  @page{margin:12mm}
+  #fyPage{page:fywide}
+  body.fyprint{overflow:visible;background:#fff!important;min-height:0}
+  body.fyprint::before,body.fyprint::after{display:none!important}
+  body.fyprint>*:not(#fyPage){display:none!important}
+  #fyPage{position:static;overflow:visible;background:#fff;padding:0}
+  #fyPage .fysheet{max-width:none;min-height:0;padding:0;border-radius:0;color:#000}
+  #fyPage tr{break-inside:avoid}
+}
+/* preview on screen: same table layout as the other pages (printing stays black on white) */
+@media screen{
+  #fyPage .fysheet{background:var(--panel);border:1px solid var(--line);color:var(--text)}
+  #fyPage .fysheet,#fyPage h2,#fyPage th,#fyPage button{font-family:Sora,system-ui,sans-serif}
+  #fyPage .fynote{color:var(--mute)}
+  #fyPage button{background:none;border-color:var(--cy);color:var(--cy)}
+  #fyPage .fywide{overflow:auto;max-height:calc(100vh - 190px);border:1px solid var(--line);border-radius:10px}
+  #fyPage table{width:2400px;min-width:0;border:0;border-collapse:separate;border-spacing:0;font-size:.85rem}
+  #fyPage th,#fyPage td{padding:10px 8px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #fyPage table thead th{position:sticky;top:0;z-index:2;background:#0a1424;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em}
+  #fyPage thead th:nth-child(-n+2){color:var(--cy)}
+  #fyPage td:first-child{text-align:left;color:var(--mute)}
+  /* Sl. No. and Amount stay in view while the months scroll */
+  #fyPage tr:not(.fyname)>:nth-child(-n+2),#fyPage .fyname td:first-child{position:sticky;left:0;z-index:1;background:#0a1424}
+  #fyPage tr:not(.fyname)>:nth-child(2){left:72px;color:var(--text)}
+  #fyPage thead tr>:nth-child(-n+2){z-index:3}
+  #fyPage table thead th:nth-child(2){color:var(--cy)}
+  #fyPage .fyname td{background:#0e2533;color:var(--cy);padding-top:10px;border-right:0}
+  #fyPage .fytot td,  #fyPage .fytot td:first-child{color:var(--text)}
+  #fyPage tbody tr:hover{background:rgba(39,229,255,.09)}
+  #fyPage th.c0,#fyPage td.c0{color:var(--loss)}
+  #fyPage th.c1,#fyPage td.c1{color:#e3d35a}
+  #fyPage th.c2,#fyPage td.c2{color:#5cb8ff}
+}
+@media screen{#fyPage .fyname td:first-child{background:#0e2533}}
+
+/* FY preview: white table, only January's three columns in blue */
+@media screen{
+  #fyPage .fywide table :is(th,td){background:#fff!important;color:#0b1424!important;border-color:#c9d1de}
+  #fyPage .fywide table .c0{color:#d1004a!important}
+  #fyPage .fywide table .c1{color:#6b6b00!important}
+  #fyPage .fywide table .c2{color:#0067b8!important}
+  #fyPage .fywide table .fyjan{background:#0a1424!important;color:#e6efff!important;border-color:#25344f}
+  #fyPage .fywide table .fyjan.c0{color:var(--loss)!important}
+  #fyPage .fywide table .fyjan.c1{color:#e3d35a!important}
+  #fyPage .fywide table .fyjan.c2{color:#5cb8ff!important}
+  #fyPage .fywide table tbody tr:hover td:not(.fyjan){background:#eefcff!important}
+}
+#fyPage .fyname td.fymon{text-align:center}
+/* Monthly row sits above the column titles; both stay at the top while scrolling */
+@media screen{
+  #fyPage .fywide thead{position:sticky;top:0;z-index:3}
+  #fyPage .fywide table thead th{top:auto}
+}
+@media screen{
+  #fyPage .fywide table .monthline{border-right:5px double #0a1424!important}
+  #fyPage .fywide table .janright{border-left:5px double #0a1424!important}
+}
+@media screen{#fyPage .fywide table thead tr:first-child>.fyjan{border-top:5px double #fff!important}}
+@media screen{#fyPage .fywide table thead tr:first-child>:not(.fyjan):not(:first-child){border-top:5px double #0a1424!important}}
+@media screen{
+  #fyPage .fywide table .fyjan.monthline{border-right:5px double #e6efff!important}
+  #fyPage .fywide table .fyjan.janright{border-left:5px double #e6efff!important}
+}
+/* one colour for every double line, visible on both white and blue, so the corners join */
+@media screen{
+  #fyPage .fywide table .fyjan.monthline{border-right:5px double #8fa6cc!important}
+  #fyPage .fywide table .fyjan.janright{border-left:5px double #8fa6cc!important}
+  #fyPage .fywide table thead tr:first-child>.fyjan{border-top:5px double #8fa6cc!important}
+}
+#fyPage .fywide table.fysum{margin-top:18px}
+#fyPage .fywide table.fysum thead{position:static}
+/* TOTAL table has its own sideways scroll */
+#fyPage .fypair{display:flex;gap:18px;align-items:flex-start;margin-top:18px}
+#fyPage .fypair>.fywide{flex:none}
+#fyPage .fypair>.fysumbox{flex:1;min-width:0}
+#fyPage .fypair table.fysum{margin-top:0!important}
+/* Monthly table scrolls both ways; headings, Total row, Sl. No. and Amount stay in view */
+@media screen{
+  #fyPage .fysheet>.fywide{max-height:300px;overflow:scroll;scrollbar-width:auto;scrollbar-color:#8fa6cc #0a1424}
+  #fyPage .fysheet>.fywide tbody tr.fytot:last-child td{position:sticky;bottom:0;z-index:2}
+  #fyPage .fysheet>.fywide tbody tr.fytot:last-child td:nth-child(-n+2){z-index:3}
+}
+@media screen{
+  #fyPage .fysheet>.fywide table thead{position:static}
+  #fyPage .fysheet>.fywide table thead td{position:sticky;top:0;z-index:4}
+  #fyPage .fysheet>.fywide table thead td:first-child{left:0;z-index:5}
+  #fyPage .fysheet>.fywide table thead th{position:sticky;top:var(--fyhead,40px);z-index:4}
+  #fyPage .fysheet>.fywide table thead th:nth-child(-n+2){z-index:5}
+}
+/* scrolling still works, the scrollbars are just not shown */
+#fyPage .fywide,#fyPage .fysheet>.fywide{scrollbar-width:none!important}
+#fyPage .fywide::-webkit-scrollbar{display:none}
+/* one scrollbar only: the page behind the Preview does not scroll while it is open */
+@media screen{html:has(body.fyprint){overflow:hidden!important}}
+/* TOTAL table: one label column that stays on top while the months slide underneath */
+#fyPage .fywide table.fysum col.sl{width:3.1%}
+@media screen{
+  #fyPage .fypair table.fysum{width:2311px}
+  #fyPage .fypair table.fysum tr>:first-child{position:sticky!important;left:0;z-index:6!important}
+  #fyPage .fypair table.fysum tr>:nth-child(2){position:static!important}
+}
+
+/* the printed pages: their own compact layout, the on-screen preview is unchanged */
+#fyPage .fyp{display:none}
+@media print{
+  @page fywide{size:A4 portrait;margin:7mm}
+  #fyPage .fysheet>:not(.fyp){display:none!important}
+  #fyPage .fyp{display:block}
+  #fyPage .fyp h2{margin:0;font-size:13pt;border-bottom:2px solid #0d1a2e;padding-bottom:3px}
+  #fyPage .fyp .fyptitle{margin:7px 0 3px;font-size:8.5pt;font-weight:700;break-after:avoid}
+  #fyPage .fyp table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:7.5pt;letter-spacing:0}
+  #fyPage .fyp :is(th,td){border:1px solid #c3c9d4!important;padding:1.5px 2px;text-align:right;white-space:nowrap;overflow:visible}
+  #fyPage .fyp thead th{background:#e8eef8;font-size:7pt;font-weight:700;text-align:center;letter-spacing:0}
+  #fyPage .fyp td:first-child{text-align:center}
+  #fyPage .fyp tbody tr:nth-child(even) td{background:#f6f8fb}
+  #fyPage .fyp tr.fypg td{font-weight:700;background:#dce5f5;border-top:2px solid #0d1a2e!important}
+  #fyPage .fyp col.psl{width:3%}
+  #fyPage .fyp col.pisin{width:8.5%}
+  #fyPage .fyp td.pisin{text-align:left;font-size:7pt}
+  #fyPage .fyp col.pamt{width:6.5%}
+  #fyPage .fyp col.plab{width:6%}
+  #fyPage .fyp table.fypsum{font-size:7pt}
+  #fyPage .fyp table.fypsum td:nth-last-child(-n+4){font-weight:700}
+  #fyPage .fyp .fypbrokers{display:grid;grid-template-columns:1fr 1fr;margin-top:6px;border:1px solid #c3c9d4;font-size:8pt;line-height:1.5}
+  #fyPage .fyp .fypbrokers>div{display:grid;grid-template-columns:1fr 1fr;align-content:start;padding:4px 8px}
+  #fyPage .fyp .fypbrokers>div+div{border-left:1px solid #c3c9d4}
+  #fyPage .fyp .fypbrokers h3{grid-column:1/-1;margin:0;font-size:8.5pt}
+  #fyPage .fyp .fypbrokers p{margin:2px 0 0}
+  #fyPage .fyp .fypbroker+.fypbroker{break-before:page}  /* GEOJIT starts on a fresh page */
+  #fyPage .fyp .fyprules{margin-top:6px;padding:4px 8px;border:1px solid #c3c9d4;font-size:8pt;line-height:1.5}
+  #fyPage .fyp section{break-inside:avoid}  /* a table is not cut across two pages */
+}
+@media screen{#fyPage .fysheet>.fywide+.fywide{margin-top:18px}}
+/* month column titles: centred, with no extra spacing, so RECEIVED stays inside its lines */
+@media screen{#fyPage .fywide table thead th:nth-child(n){padding-left:2px;padding-right:2px;letter-spacing:0;font-size:.64rem;text-align:center}}
+
+/* Pensions & Schemes (OTHERS) */
+#others .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+#others .fyhead th{background:#0d1a2e;color:var(--cy);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+#others .fysum th{background:rgba(255,255,255,.06)}
+#others td{vertical-align:top}
+#others .fytable input.o-name{width:220px;text-align:left}
+#others .fytable input.o-note{width:170px;text-align:left}
+#others .fytable input.o-deposit{width:96px}
+#others .fytable input.o-rate{width:64px}
+/* this table is wide, so its page may use more of the screen */
+main:has(>#others:not([hidden])){max-width:1500px}
+#others .fytable input.o-name{width:200px}
+/* month by month table: months across, as in the FY Preview */
+#others .omonths th,#others .omonths td{border-right:1px solid var(--line);white-space:nowrap}
+#others .omonths .om{border-right:4px double #8fa6cc;text-align:right}
+#others .omonths thead th:nth-child(n+3):nth-child(-n+14){color:var(--loss);text-align:center;border-right:4px double #8fa6cc}
+#others .omonths td.om input{width:72px;background:transparent;border-color:transparent;padding:6px 2px}
+#others .omonths td.om input:hover,#others .omonths td.om input:focus{border-color:var(--cy)}
+#others .omonths td:nth-child(2) input.o-name{width:190px}
+/* scheme names stay in view while the months scroll */
+#others .omonths tr>:nth-child(2):not([data-month]):not(.om){position:sticky;left:0;z-index:1;background:#0a1424}
+
+/* Pensions & Schemes: calculated figures are locked, so they read as text rather than boxes */
+#others input[readonly]{background:transparent;border-color:transparent;box-shadow:none;cursor:default}
+
+/* Every table: fields read as plain text; the box appears only while pointed at or being edited */
+:is(table,.st-box) :is(input:not([type=checkbox],[type=radio],[type=button],[type=submit],[type=file],[type=range]),select,textarea):not(:focus){background-color:transparent!important;border-color:transparent!important;box-shadow:none!important}
+@media(hover:hover){:is(table,.st-box) :is(input:not([type=checkbox],[type=radio],[type=button],[type=submit],[type=file],[type=range]),select,textarea):not([readonly],:disabled):hover{border-color:var(--cy)!important}}
+table input::-webkit-calendar-picker-indicator{opacity:.6}
+/* the blank row for a new NCD bond keeps a faint line, so you can see where to type */
+#pageNew tr[data-id=""] :is(input,select):not(:focus){border-bottom:1px dashed var(--line)!important}
+
+#fyPage .fybroker{margin:22px 0 8px;font-size:1.05rem;letter-spacing:.08em}
+@media print{#fyPage .fybroker{display:none}}
+/* print on 2 landscape pages: page 1 summary + NUVAMA, page 2 GEOJIT */
+@media print{
+  @page{size:portrait;margin:6mm}
+  #fyPage .fyp{zoom:.84}
+  #fyPage .fyp .fyptitle{margin:4px 0 2px}
+  #fyPage .fyp :is(th,td){padding-top:.5px;padding-bottom:.5px;line-height:1.2}
+  #fyPage .fyp :is(.fypbrokers,.fyprules){margin-top:4px;line-height:1.25}
+}
+@media print{#fyPage .fyp table :is(th,td):not(.c0,.c1,.c2),#fyPage .fyp table tbody tr:not([class^=c]) td:not(.c0,.c1,.c2){color:#000!important}}
+@media print and (orientation:portrait){#fyPage .fyp table:is(.fyphalf,.fypsum){font-size:6pt}#fyPage .fyp table:is(.fyphalf,.fypsum) :is(th,td){font-size:6pt;padding-left:.5px;padding-right:.5px}#fyPage .fyp table thead th{font-size:5.5pt}}
+@media print{#fyPage .fyp .fypbroker+.fypbroker{break-before:auto}#fyPage .fyp{zoom:.8}}
+@media print{#fyPage .fyp .fypfinal{break-before:page}#fyPage .fyp .fypfinal .fyptitle{font-size:14pt}#fyPage .fyp .fypfinal :is(table,th,td,.fyprules){font-size:11pt}#fyPage .fyp .fypfinal :is(th,td){padding:5px 8px}#fyPage .fyp .fypfinal td:first-child{text-align:left}}
+
+/* Header buttons: Contents, Tour and Undo, one row, same pill shape as the tab bar */
+.topbar #gActions{order:11;display:flex;gap:8px;margin-left:auto}
+.topbar #gActions>*{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:36px;min-height:0;margin:0;padding:0 16px;border:1px solid #27e5ff55;border-radius:999px;background:#27e5ff14;color:var(--cy);font:600 .82rem/1 Sora,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s}
+.topbar #gActions>:hover{background:#27e5ff2b;border-color:var(--cy)}
+.topbar #gActions>:active{background:var(--cy);color:#03121a}
+.topbar #gUndo:disabled{opacity:.5}
+@media(max-width:820px){
+  .topbar #gActions{grid-row:2;grid-column:1/-1;margin:0;width:100%}
+  .topbar .tabs{grid-row:3}
+  .topbar #gActions>*{flex:1 1 0;min-width:0;padding:0 6px}
+}
+
+/* FY Preview: the Others table (Pensions & Schemes) */
+#fyPage table.fyoth col.osl{width:72px}#fyPage table.fyoth col.oname{width:270px}#fyPage table.fyoth col.odep{width:120px}
+#fyPage table.fyoth col.orate{width:80px}#fyPage table.fyoth col.omon{width:100px}#fyPage table.fyoth col.otot{width:120px}
+#fyPage table.fyoth .fyscheme{text-align:left;overflow:hidden;text-overflow:ellipsis}
+@media screen{
+  #fyPage table.fyoth{width:1862px}
+  #fyPage .fysheet>.fywide.fyothbox{max-height:none;margin-top:18px}
+}
+@media print{
+  #fyPage .fyp table.fyoth{font-size:6pt}
+  #fyPage .fyp table.fyoth :is(th,td){padding-left:1px;padding-right:1px}
+  #fyPage .fyp table.fyoth col.osl{width:4%}#fyPage .fyp table.fyoth col.oname{width:19%}#fyPage .fyp table.fyoth col.odep{width:7%}
+  #fyPage .fyp table.fyoth col.orate{width:4%}#fyPage .fyp table.fyoth col.omon{width:4.9%}#fyPage .fyp table.fyoth col.otot{width:7.2%}
+  #fyPage .fyp table.fyoth .fyscheme{text-align:left;white-space:normal}
+}
+/* print: Others starts page 2, with the SUMMARY under it */
+@media print{
+  #fyPage .fyp .fyothp{break-before:page}
+  #fyPage .fyp .fyothp .fyptitle{font-size:14pt}
+  #fyPage .fyp .fyothp+.fypfinal{break-before:auto;margin-top:18px}
+}
+@media print{
+  #fyPage .fyp .fyothp table.fyoth{font-size:8.5pt}
+  #fyPage .fyp .fyothp table.fyoth :is(th,td){padding:5px 1px;line-height:1.3}
+  #fyPage .fyp .fyothp table.fyoth thead th{font-size:8pt}
+}
+/* phones: keep the two frozen columns of Others narrow, so the months can be seen */
+@media screen and (max-width:820px){
+  #fyPage table.fyoth{width:1650px;font-size:.78rem}
+  #fyPage table.fyoth col.osl{width:40px}#fyPage table.fyoth col.oname{width:104px}
+  #fyPage table.fyoth tr>:first-child{padding-left:4px;padding-right:4px;text-align:center}
+  #fyPage table.fyoth tr:not(.fyname)>:nth-child(2){left:40px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+  #fyPage table.fyoth .fyname td:first-child{left:0}
+}
+/* Others: double lines between the columns, single lines between the rows */
+@media screen{#fyPage .fywide table.fyoth tr>:is(th,td).fyjan{border-bottom:1px solid #8fa6cc!important;border-right:5px double #8fa6cc!important}}
+/* Preview, every table: double lines between the columns, single lines between the rows */
+@media screen{
+  #fyPage#fyPage .fywide table :is(th,td){border-style:solid!important;border-color:#8fa6cc!important;border-width:0 0 1px!important;border-right:5px double #8fa6cc!important}
+  #fyPage#fyPage .fywide table thead tr:first-child>*{border-top:1px solid #8fa6cc!important}
+}
+/* a month name sits over its three columns, so no lines inside that heading */
+@media screen{#fyPage#fyPage .fywide table .fyname :is(td.fymon:not([colspan]),td:has(+td.fymon:not([colspan]))){border-right:0!important}}
+
+/* account holder buttons on page 2 */
+.holders{flex-wrap:wrap;justify-content:center;margin:0 0 12px}.holders[hidden]{display:none}
+
+/* wide screens: the month's list, Bank totals underneath */
+@media screen and (min-width:900px){
+  #sipTracker{max-width:1180px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-items:start}
+  #sipTracker>.st-box:nth-child(1){grid-area:1/1/auto/-1}
+  #sipTracker>.st-box:nth-child(2){grid-area:2/1/auto/-1}
+  #sipTracker .st-list{max-height:none}
+}
+
+/* Bank totals fills its box */
+#sipTracker #stBanks .st-grid{width:100%}
+#sipTracker #stBanks .st-flows :is(th,td){padding:8px 12px}
+
+/* "From bank statements" with the Edelweiss table beside it */
+#t-tab-investments .bkpair{order:-2;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%;max-width:1180px;margin:0 auto 10px;align-items:start}
+#t-tab-investments .bkpair>.card{max-width:none;width:100%;box-sizing:border-box;margin:0;min-width:0}
+#t-tab-investments .edcard{padding:10px}
+#t-tab-investments .edcard h2{font-size:.9rem;margin:0 0 8px}
+#t-tab-investments .edcard .scroll{max-height:448px;overflow-y:auto;overscroll-behavior:contain}
+#t-tab-investments .edcard th{position:sticky;top:0;z-index:2;background:#0b1424;padding:4px 8px;font-size:.66rem}
+#t-tab-investments .edcard td{padding:3px 8px;font-size:.74rem;line-height:1.3;white-space:nowrap}
+#t-tab-investments .edcard .n{text-align:right}
+#t-tab-investments .edcard tfoot td{position:sticky;bottom:0;background:#132038;font-weight:700}
+@media(min-width:900px){#t-tab-investments .bkpair{grid-template-columns:minmax(0,1fr) 340px}}
+/* stays a true table on a phone, so the headings and total remain */
+#t-tab-investments .edcard table.atable{display:table;width:100%}
+#t-tab-investments .edcard table.atable thead{display:table-header-group}
+#t-tab-investments .edcard table.atable tbody{display:table-row-group}
+#t-tab-investments .edcard table.atable tfoot{display:table-footer-group}
+#t-tab-investments .edcard table.atable tr{display:table-row}
+#t-tab-investments .edcard table.atable :is(th,td){display:table-cell;padding:4px 6px!important;border-bottom:1px solid var(--line)}
+#t-tab-investments .edcard table.atable td.n{text-align:right}
+#t-tab-investments .edcard .scroll{overflow-y:auto!important}
+
+/* statements page pill sits right under its table */
+.recnav.bknav{position:static}
+@media screen{#bkRows tr.bkoff{display:none}}
+
+/* Investment page tab pill */
+.pview-btn{background:none;border:0;color:var(--mute);padding:7px 20px;border-radius:999px;font:600 .86rem Sora,system-ui,sans-serif;cursor:pointer;transition:.2s}
+.pview-btn:hover{color:var(--text)}.pview-btn.active{background:var(--cy);color:#03121a;box-shadow:0 0 16px #27e5ff88}
+#tabsInv{grid-template-columns:repeat(2,1fr)}
+@media screen{
+#t-tab-investments[data-view=allbank]>:not(#allBank){display:none!important}
+}
+/* All bank total tab */
+#allBank{display:none;width:100%;max-width:860px;margin:0 auto;box-sizing:border-box}
+#t-tab-investments[data-view=allbank]>#allBank{display:block}
+#allBank tfoot td{font-weight:700}
+/* stays a table on a phone too */
+#allBank .abtable{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.86rem;font-variant-numeric:tabular-nums}
+#allBank .abtable :is(th,td){padding:8px 10px;border:1px solid var(--line);text-align:left}
+#allBank .abtable .n{text-align:right}
+#allBank .abtable tfoot td{font-weight:700;background:#132038}
+@media(max-width:480px){#allBank .abtime{display:block}#allBank .abtable td{white-space:normal}#allBank .abtable{font-size:.68rem}#allBank .abtable :is(th,td){padding:6px 4px;text-transform:none;letter-spacing:0}}
+#allBank form{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+#allBank form input{flex:1 1 220px;min-width:0;box-sizing:border-box}
+#allBank .abtable td input{width:100%;min-width:0;box-sizing:border-box;padding:4px 6px;font-size:inherit;border:1px solid transparent!important;border-radius:6px;background:transparent!important}
+#allBank .abtable td input:focus{border-color:var(--line)!important}
+#allBank .abtable td input[type=number]{-moz-appearance:textfield;appearance:textfield}
+#allBank .abtable td input::-webkit-inner-spin-button{display:none}
+#allBank .abtable td.n input{text-align:right}
+#allBank .abtable .x{width:1%;text-align:center}
+#allBank .abtable .x button{background:none;border:0;color:var(--loss);font-size:1.1rem;cursor:pointer;padding:0 6px}
+
+/* Investment page polish: one width, calmer cards, easier reading */
+@media screen{
+#t-tab-investments :is(.bkpair,#sipTracker,#allBank){max-width:1100px!important;width:100%;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+#t-tab-investments :is(.bkpair>.card,#sipTracker .st-box,#allBank){background:#0c1424;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 10px 30px #0006;backdrop-filter:none}
+#t-tab-investments :is(h2,h3,.st-title){font-size:1.05rem;font-weight:700;letter-spacing:0;color:var(--text)}
+#t-tab-investments table th{text-transform:none!important;letter-spacing:0!important;font-size:.8rem}
+#t-tab-investments table{font-variant-numeric:tabular-nums}
+#t-tab-investments tbody tr:hover>td,#sipTracker .st-row:not(.th,.total):hover{background-color:#27e5ff12}
+#sipTracker .st-grid{font-size:.82rem}
+#sipTracker .st-grid :is(th,td){padding:5px 8px}
+#sipTracker .st-removebank,#t-tab-investments [data-wipe],#t-tab-investments [data-removerow]{background:transparent!important;border:1px solid #ff5a6e80!important;color:#ff8b99!important;box-shadow:none}
+#allBank h2{margin-bottom:14px}
+#allBank .abtable :is(th,td){border:1px solid var(--line);padding:9px 12px}
+#allBank .abtable tbody tr:nth-child(even)>td{background:#ffffff06}
+#allBank .abtable tfoot td{font-size:1rem;color:var(--cy)}
+#t-tab-investments :is(button,input):focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+}
+
+/* month tables under "All bank total" */
+#abMonths{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
+#abMonths .mtable{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.76rem;font-variant-numeric:tabular-nums}
+#abMonths caption{text-align:left;font-weight:700;color:var(--cy);padding:0 0 6px}
+#abMonths .mtable :is(th,td){border:1px solid var(--line);padding:4px 5px;text-align:right;text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden}
+#abMonths .mtable tr>:first-child{text-align:left;width:23%}
+#abMonths .mtable tr.sum>*{font-weight:700;background:#132038}
+#abMonths input{width:100%;min-width:0;box-sizing:border-box;margin:0;padding:1px 2px;font:inherit;text-align:right;color:inherit;border:1px solid transparent!important;border-radius:4px;background:transparent!important;appearance:textfield;-moz-appearance:textfield}
+#abMonths input:focus{border-color:var(--cy)!important}
+#abMonths input::-webkit-inner-spin-button{display:none}
+#abMonths .yearnav{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:18px;font-size:1.1rem}
+#abMonths .yearnav button:disabled{opacity:.35}
+#abMonths .mtable input{border-color:var(--line)!important}
+#abMonths .mtable input:focus{border-color:var(--cy)!important}
+
+/* print "All bank total": A4 landscape, three months a page */
+#abPrint{display:none}
+@media print{
+  @page abwide{size:A4 landscape;margin:10mm}
+  body.abprint{background:#fff!important;color:#000;min-height:0;padding:0;margin:0;overflow:visible}
+  body.abprint::before,body.abprint::after,body.abprint>:not(#abPrint){display:none!important}
+  body.abprint #abPrint{display:block;page:abwide}
+  #abPrint section+section{break-before:page}
+  #abPrint h2{margin:0;font-size:15pt;color:#000}
+  #abPrint h3{margin:2px 0 8px;text-align:center;font-size:12pt;color:#000}
+  #abPrint section>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5mm}
+  #abPrint table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:9pt;color:#000}
+  #abPrint caption{text-align:left;font-weight:700;padding-bottom:3px;color:#1f3864}
+  #abPrint :is(th,td){border:1px solid #777;padding:3px 4px;text-align:right;color:#000;text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden}
+  #abPrint tr>:first-child{text-align:left}
+  #abPrint thead th{background:#1f3864;color:#fff}
+  #abPrint tr.sum>*{font-weight:700;background:#d9e2f3}
+  #abPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+
+/* All bank total: one month at a time */
+#abMonths{display:block!important;max-width:640px;margin:0 auto}
+#abMonths .mtable{display:none!important;width:100%;font-size:15px}
+#abMonths .mtable.on{display:table!important}
+#abMonths .mtable th,#abMonths .mtable td{padding:6px;font-size:15px}
+#abMonths .mtable input{width:100%;min-height:36px;font-size:15px;text-align:right}
+#abMonths .mtable caption{font-size:18px;font-weight:700;padding:8px}
+.abpick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+.abpick button{padding:9px 0;border-radius:8px;border:1px solid rgba(128,128,128,.4);background:none;color:inherit;cursor:pointer}
+.abpick button[aria-pressed=true]{background:#22d3ee;border-color:#22d3ee;color:#04121a;font-weight:700}
+.absum{display:flex;flex-wrap:wrap;gap:8px}
+.absum div{flex:1 1 150px;padding:10px 12px;border:1px solid rgba(128,128,128,.4);border-radius:10px}
+.absum small{display:block;opacity:.75}
+.absum b{font-size:20px}
+.abhint{opacity:.75;font-size:13px}
+.ablast{margin:10px 0;padding:10px 12px;border-radius:10px;border:1px solid #22c55e;background:rgba(34,197,94,.15);font-weight:700}
+#abMonths .mtable.on{display:block!important;overflow-x:auto}
+#abMonths .mtable input{min-width:82px}
+#abMonths .mtable input.abadd{border:1px dashed #22d3ee}
+#abMonths .mtable th,#abMonths .mtable td{white-space:nowrap}
+#abPrint .mtable{font-size:9px}
+#abMonths .mtable th,#abMonths .mtable td{padding:6px 3px;font-size:13px}
+#abMonths .mtable thead th{white-space:normal}
+#abMonths .mtable input{min-width:68px;width:68px;font-size:13px;padding:4px}
+#abMonths .mtable th,#abMonths .mtable td{padding:5px 2px;font-size:12px}
+#abMonths .mtable input{min-width:52px;width:52px;font-size:12px;padding:3px}
+#abMonths .mtable thead th{background:#c3d3fb;color:#14213d}
+#abMonths .mtable input{min-width:57px;width:57px;padding:3px 2px}#abMonths .mtable input.abadd{min-width:46px;width:46px}
+.abop{width:24px;height:30px;margin:0 1px;border-radius:6px;border:1px solid #22d3ee;background:none;color:inherit;font-size:16px;cursor:pointer}
+#abPrint .abx{display:none}
+#abMonths .mtable tbody th,#abMonths .mtable thead th:first-child{position:sticky;left:0;z-index:2;background:#111a2e;color:#e8eefc}#abMonths .mtable thead th:first-child{background:#c3d3fb;color:#14213d}
+/* table as wide as the total boxes above; every input the same size */
+#abMonths{overflow-x:auto}
+#abMonths .mtable.on{display:table!important;width:100%!important;margin:0}
+#abMonths .mtable input,#abMonths .mtable input.abadd{width:100%;min-width:52px;height:34px;box-sizing:border-box}
+
+/* ---- one look for every table (screen only; the FY sheet and printing keep their own) ---- */
+@media screen{
+body{--tb-head:#16294a;--tb-row:#0d172a;--tb-alt:#111f38;--tb-line:#223454;--tb-hover:#1a3157}
+html body main table:not(#fyPage table){border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+html body main table:not(#fyPage table) thead :is(th,td){background:var(--tb-head);color:#cfe6ff;font-weight:600;text-transform:none;letter-spacing:0;border-bottom:2px solid #27e5ff99}
+html body main table:not(#fyPage table) tbody td{border-bottom:1px solid var(--tb-line)}
+html body main table:not(#fyPage table) tbody tr:nth-child(odd)>td{background-color:var(--tb-row)}
+html body main table:not(#fyPage table) tbody tr:nth-child(even)>td{background-color:var(--tb-alt)}
+html body main table:not(#fyPage table) tbody tr:hover>td{background-color:var(--tb-hover)}
+html body main table:not(#fyPage table) tfoot :is(th,td){background:var(--tb-head);font-weight:700;border-top:2px solid #27e5ff66}
+/* month list */
+html body #sipTracker .st-list .st-row{min-height:40px;background:var(--tb-row);border-bottom:1px solid var(--tb-line)}
+html body #sipTracker .st-list .st-row:nth-of-type(even){background:var(--tb-alt)}
+html body #sipTracker .st-list .st-row:hover{background:var(--tb-hover)}
+html body #sipTracker .st-list .st-row.paid{box-shadow:inset 3px 0 0 #3ee78f}
+html body #sipTracker .st-list .st-row>*+*{border-left:0}
+html body #sipTracker .st-list .st-row>.st-name{border-right:0}
+html body #sipTracker .st-list .st-head:not(.st-foot){background:var(--tb-head);color:#27e5ff;border-top:0!important;padding-top:8px;padding-bottom:8px}
+html body #sipTracker .st-list .st-foot{margin-bottom:14px;border-bottom:2px solid #27e5ff66}
+/* bank totals: each amount gets a visible box */
+html body #sipTracker #stBanks .st-grid :is(th,td){border-right:1px solid var(--tb-line)}
+html body #sipTracker #stBanks .st-grid tbody th{background:var(--tb-head)}
+html body #sipTracker #stBanks .st-flow label{gap:8px;margin:4px 0}
+html body #sipTracker #stBanks .st-flow input{flex:1;max-width:110px;min-width:56px;background:#060c18!important;border:1px solid #3a5583!important;border-radius:6px}
+html body #sipTracker #stBanks .st-flow input:focus{border-color:#27e5ff!important}
+html body #sipTracker #stBanks .st-flow output{min-width:56px;text-align:right;color:#3ee78f}
+}
+
+/* Mutual funds: one table per fund house inside one box */
+#sipTracker #stMF{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px;align-items:start}
+#sipTracker .mftable{width:100%;font-size:.8rem}
+#sipTracker .mftable caption{text-align:left;font-weight:700;color:var(--cy);padding:0 0 6px}
+#sipTracker .mftable :is(th,td){padding:6px 8px;text-align:left}
+#sipTracker .mftable tr>:nth-last-child(-n+2){text-align:right;white-space:nowrap}
+@media(min-width:900px){#sipTracker>.st-box:nth-child(3){grid-area:3/1/auto/-1}}
+#sipTracker .mftable tfoot td{position:static}
+
+/* the month list is not shown */
+#sipTracker>.st-box:first-child{display:none!important}
