@@ -1,8 +1,0 @@
-flask
-cryptography
-pdfminer.six
-pdfplumber
-
-openpyxl
-
-gunicorn
